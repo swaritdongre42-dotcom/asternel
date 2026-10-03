@@ -1,0 +1,79 @@
+{
+  "title": "Games",
+  "singular": "game",
+  "description": "Asternel game projects and their current development status.",
+  "items": [
+    {
+      "slug": "night-log",
+      "name": "Night Log",
+      "tagline": "Missing-person investigations in an open-world horror setting.",
+      "type": "Game",
+      "genre": "Open-world horror investigation",
+      "status": "in-development",
+      "summary": "You play an officer investigating missing-person cases across an open world, with psychological and dream elements running through the investigations.",
+      "platforms": null,
+      "release": null,
+      "sections": [
+        {
+          "heading": "Setting",
+          "body": [
+            "Locations in the world include:"
+          ],
+          "items": [
+            {
+              "name": "Houses"
+            },
+            {
+              "name": "Forest"
+            },
+            {
+              "name": "Station"
+            },
+            {
+              "name": "Radio tower"
+            },
+            {
+              "name": "Parking area"
+            },
+            {
+              "name": "Roads and streetlights"
+            },
+            {
+              "name": "River"
+            },
+            {
+              "name": "Jungle"
+            },
+            {
+              "name": "Mountain"
+            }
+          ]
+        },
+        {
+          "heading": "Structure",
+          "body": [
+            "The game is organised as a series of investigation cases. The fifth case is intended as the major conclusion."
+          ]
+        },
+        {
+          "heading": "Media",
+          "body": [
+            "No screenshots, trailers or other media have been published yet."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "body": [
+            "Night Log is not finished. No release date, platform or store page has been announced."
+          ]
+        }
+      ],
+      "related": [
+        "updates-games",
+        "directory-games",
+        "support-games"
+      ]
+    }
+  ],
+  "verb": "Explore"
+}

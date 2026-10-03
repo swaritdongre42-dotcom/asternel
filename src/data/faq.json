@@ -1,0 +1,8 @@
+[
+  { "q": "What is Asternel?", "a": "An independent technology ecosystem in development, covering apps, games, developer tools and an operating system." },
+  { "q": "Can I download or use GC, KIKI, Let-It, Night Log or Asternel OS?", "a": "Not yet. No public releases exist. Each project page shows its current stage, and downloads appear only when a real release exists." },
+  { "q": "Why are so many things marked planned or in development?", "a": "Because that is their real state. Asternel does not fill pages with features, numbers or partners that do not exist." },
+  { "q": "Can I create an Asternel account?", "a": "Not yet. Accounts are planned. The Account page lists what is intended, and no credentials are collected today." },
+  { "q": "How do I report a security vulnerability?", "a": "Use the process on the Security page. Do not use the general contact form for vulnerabilities." },
+  { "q": "How do I request access to, export of, or deletion of my data?", "a": "Contact [PRIVACY_EMAIL]. See the Privacy Policy for what is currently collected, which is very little." }
+]

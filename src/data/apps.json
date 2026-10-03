@@ -1,0 +1,81 @@
+{
+  "title": "Apps",
+  "singular": "app",
+  "description": "Asternel applications and their current development status.",
+  "items": [
+    {
+      "slug": "gc",
+      "name": "GC",
+      "tagline": "A social space that belongs to the user.",
+      "type": "Social and messaging platform",
+      "status": "in-development",
+      "summary": "GC is a long-term social and messaging product with its own identity. It began with a small private seed community and is intended to grow beyond it.",
+      "platforms": null,
+      "release": null,
+      "sections": [
+        {
+          "heading": "Product direction",
+          "body": [
+            "These describe the intended direction. Which parts are built, and when they ship, will be published here as development progresses."
+          ],
+          "items": [
+            {
+              "name": "Social communication and messaging"
+            },
+            {
+              "name": "User profiles and customizable visual identity"
+            },
+            {
+              "name": "Posts and media, including music-related post capabilities"
+            },
+            {
+              "name": "Daily activities and tasks"
+            },
+            {
+              "name": "Seasons, leaderboards and rank systems"
+            },
+            {
+              "name": "Community"
+            }
+          ]
+        },
+        {
+          "heading": "Availability",
+          "body": [
+            "GC has not been publicly released. Platforms, pricing and sign-up information will be published here when they exist."
+          ]
+        }
+      ],
+      "related": [
+        "updates-apps",
+        "directory-apps",
+        "community",
+        "support-apps"
+      ]
+    },
+    {
+      "slug": "kiki",
+      "name": "KIKI",
+      "tagline": "An AI assistant project.",
+      "type": "AI assistant",
+      "status": "concept",
+      "summary": "KIKI is an Asternel AI project that evolved from an earlier assistant concept. It is a project concept, not a service.",
+      "platforms": null,
+      "release": null,
+      "sections": [
+        {
+          "heading": "Current status",
+          "body": [
+            "No public or commercial KIKI service exists. Capabilities, development notes and updates will be published here once they are confirmed."
+          ]
+        }
+      ],
+      "related": [
+        "updates-apps",
+        "directory-apps",
+        "support-apps"
+      ]
+    }
+  ],
+  "verb": "View"
+}

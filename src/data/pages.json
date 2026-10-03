@@ -1,0 +1,456 @@
+{
+  "os": {
+    "title": "Asternel OS",
+    "status": "in-development",
+    "description": "Asternel OS is an independent operating system project in development. Current stage, direction and planned documentation.",
+    "registry": {
+      "name": "Asternel OS",
+      "status": "in-development"
+    },
+    "intro": "Asternel OS is intended to be an independent operating system and, over time, an important part of the Asternel ecosystem. It is in active development. Public releases and technical documentation will be published as the project reaches appropriate milestones.",
+    "sections": [
+      {
+        "heading": "What it is and why it exists",
+        "body": [
+          "Asternel OS is a long-term project to build an operating system that is independent and shaped around the wider Asternel ecosystem of apps, games and tools.",
+          "It is not a finished or commercially available operating system."
+        ]
+      },
+      {
+        "heading": "Current stage",
+        "body": [
+          "In development. No public release, installer or download exists, and no hardware is supported yet."
+        ]
+      },
+      {
+        "heading": "Technical direction",
+        "body": [
+          "Technical specifications have not been published. Architecture decisions will be documented here once they are settled, rather than described in advance."
+        ]
+      },
+      {
+        "heading": "Documentation planned",
+        "body": [
+          "Each area is published when there is something accurate to document."
+        ],
+        "items": [
+          {
+            "name": "Overview and philosophy",
+            "status": "planned"
+          },
+          {
+            "name": "Architecture",
+            "status": "planned"
+          },
+          {
+            "name": "Kernel and core",
+            "status": "planned"
+          },
+          {
+            "name": "Security",
+            "status": "planned"
+          },
+          {
+            "name": "Desktop and system experience",
+            "status": "planned"
+          },
+          {
+            "name": "Developer ecosystem",
+            "status": "planned"
+          },
+          {
+            "name": "Hardware compatibility and testing",
+            "status": "planned"
+          },
+          {
+            "name": "Releases and downloads",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "heading": "Security direction",
+        "body": [
+          "Security is intended to be part of the design from the start. Specific mechanisms will be described when they are implemented."
+        ]
+      },
+      {
+        "heading": "Follow progress",
+        "body": [
+          "OS development updates are published on the Updates page."
+        ],
+        "links": [
+          {
+            "label": "Updates",
+            "to": "/updates"
+          },
+          {
+            "label": "Developers",
+            "to": "/developers"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "updates-os",
+      "developers",
+      "security",
+      "support-os"
+    ]
+  },
+  "community": {
+    "title": "Community",
+    "description": "How the Asternel community will work and which channels exist today.",
+    "intro": "Asternel intends to build a community around its ecosystem. Community platforms are not open yet.",
+    "sections": [
+      {
+        "heading": "Channels",
+        "items": [
+          {
+            "name": "Announcements",
+            "status": "available",
+            "note": "Published on the Updates page."
+          },
+          {
+            "name": "Discussions",
+            "status": "planned",
+            "note": "No discussion platform is open."
+          },
+          {
+            "name": "Contribution information",
+            "status": "planned"
+          }
+        ],
+        "links": [
+          {
+            "label": "Updates",
+            "to": "/updates"
+          }
+        ]
+      },
+      {
+        "heading": "Guidelines",
+        "body": [
+          "Community Guidelines are drafted ahead of launch so expectations are clear from the first day."
+        ],
+        "links": [
+          {
+            "label": "Community Guidelines",
+            "to": "/legal/community-guidelines"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "updates-all",
+      "support-general"
+    ]
+  },
+  "developers": {
+    "title": "Developers",
+    "description": "Planned Asternel developer resources: documentation, APIs, SDKs and CLI tools.",
+    "intro": "Asternel intends to grow a developer ecosystem. None of the services below are operational yet.",
+    "sections": [
+      {
+        "heading": "Planned developer resources",
+        "items": [
+          {
+            "name": "Developer portal",
+            "status": "planned"
+          },
+          {
+            "name": "Documentation",
+            "status": "planned"
+          },
+          {
+            "name": "APIs",
+            "status": "planned"
+          },
+          {
+            "name": "SDKs",
+            "status": "planned"
+          },
+          {
+            "name": "CLI tools",
+            "status": "planned"
+          },
+          {
+            "name": "Developer account",
+            "status": "planned"
+          },
+          {
+            "name": "Release information",
+            "status": "planned"
+          },
+          {
+            "name": "Technical announcements",
+            "status": "available",
+            "note": "Published on the Updates page."
+          }
+        ]
+      },
+      {
+        "heading": "Where to follow progress",
+        "links": [
+          {
+            "label": "Tools",
+            "to": "/tools"
+          },
+          {
+            "label": "Asternel OS",
+            "to": "/os"
+          },
+          {
+            "label": "Updates",
+            "to": "/updates"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "directory-tools",
+      "os-page",
+      "updates-all"
+    ]
+  },
+  "careers": {
+    "title": "Careers",
+    "description": "Asternel has no open positions. Areas of future interest and how applications will work.",
+    "intro": "Asternel has no open positions at this time.",
+    "sections": [
+      {
+        "heading": "Open positions",
+        "body": [
+          "There are no active roles. This page will list them when they open."
+        ]
+      },
+      {
+        "heading": "Areas of future interest",
+        "items": [
+          {
+            "name": "Engineering",
+            "note": "Applications, tools and operating-system development."
+          },
+          {
+            "name": "Design",
+            "note": "Interface, visual and game design."
+          },
+          {
+            "name": "Product",
+            "note": "Planning and shaping products across the ecosystem."
+          }
+        ]
+      },
+      {
+        "heading": "How to apply",
+        "body": [
+          "An application process has not been set up. Contact details will be published here: [CAREERS_EMAIL]."
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "About Asternel",
+    "description": "What Asternel is, its vision, areas of development and long-term direction.",
+    "intro": "Asternel is an independent technology ecosystem being developed with the long-term ambition of becoming a broad technology company.",
+    "sections": [
+      {
+        "heading": "Vision",
+        "body": [
+          "To build connected software, games, tools and an operating system as one ecosystem, rather than a single product."
+        ]
+      },
+      {
+        "heading": "Areas of development",
+        "items": [
+          {
+            "name": "Apps",
+            "note": "GC and KIKI."
+          },
+          {
+            "name": "Games",
+            "note": "Night Log."
+          },
+          {
+            "name": "Tools",
+            "note": "Let-It, with more developer tools to follow."
+          },
+          {
+            "name": "Operating system",
+            "note": "Asternel OS."
+          },
+          {
+            "name": "Community and developer ecosystem",
+            "note": "Planned."
+          }
+        ],
+        "links": [
+          {
+            "label": "Apps",
+            "to": "/apps"
+          },
+          {
+            "label": "Games",
+            "to": "/games"
+          },
+          {
+            "label": "Tools",
+            "to": "/tools"
+          },
+          {
+            "label": "OS",
+            "to": "/os"
+          }
+        ]
+      },
+      {
+        "heading": "Ecosystem philosophy",
+        "body": [
+          "Projects are listed with their real stage. Information that does not exist yet is marked planned or in development rather than filled in."
+        ]
+      },
+      {
+        "heading": "Company information",
+        "body": [
+          "Legal entity registration details will be published following formal registration.",
+          "No team, office, funding or customer information is published at this time."
+        ]
+      }
+    ]
+  },
+  "security": {
+    "title": "Security Center",
+    "description": "Asternel's security approach, what exists today, vulnerability reporting, and what is not claimed.",
+    "intro": "Security is treated as part of the platform's design. This page describes what exists today and what is planned, without claims that cannot be verified.",
+    "sections": [
+      {
+        "heading": "This website today",
+        "items": [
+          {
+            "name": "No analytics, advertising trackers or third-party scripts",
+            "status": "available"
+          },
+          {
+            "name": "No accounts or passwords, so no credentials are collected",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "heading": "Account security",
+        "body": [
+          "These will be built with the Asternel Account system."
+        ],
+        "items": [
+          {
+            "name": "Secure authentication and password handling",
+            "status": "planned"
+          },
+          {
+            "name": "Email verification",
+            "status": "planned"
+          },
+          {
+            "name": "Two-factor authentication",
+            "status": "planned"
+          },
+          {
+            "name": "Session and device management",
+            "status": "planned"
+          },
+          {
+            "name": "Audit logging",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "heading": "Report a vulnerability",
+        "body": [
+          "Send suspected vulnerabilities to [SECURITY_EMAIL] with the affected page or product, steps to reproduce, and the impact. Do not use the general support form."
+        ],
+        "links": [
+          {
+            "label": "Security disclosure policy",
+            "to": "/legal/security-disclosure"
+          }
+        ]
+      },
+      {
+        "heading": "Security advisories",
+        "body": [
+          "No security advisories have been published."
+        ],
+        "links": [
+          {
+            "label": "Updates",
+            "to": "/updates"
+          }
+        ]
+      },
+      {
+        "heading": "What Asternel does not claim",
+        "body": [
+          "Asternel holds no ISO or SOC certifications, has published no penetration-test or audit results, and runs no bug bounty program. Any such claim will be added only when it is true and verifiable."
+        ]
+      }
+    ]
+  },
+  "account": {
+    "title": "Account",
+    "description": "Asternel Account is planned. What it will cover and how to get help in the meantime.",
+    "intro": "Asternel Account is planned as a single account across the ecosystem. Sign-in and registration are not available yet, and this site does not collect credentials.",
+    "sections": [
+      {
+        "heading": "Planned account areas",
+        "items": [
+          {
+            "name": "Profile",
+            "status": "planned"
+          },
+          {
+            "name": "Security",
+            "status": "planned"
+          },
+          {
+            "name": "Sessions and devices",
+            "status": "planned"
+          },
+          {
+            "name": "Applications",
+            "status": "planned"
+          },
+          {
+            "name": "Purchases and licenses",
+            "status": "planned"
+          },
+          {
+            "name": "Subscriptions",
+            "status": "planned"
+          },
+          {
+            "name": "Downloads",
+            "status": "planned"
+          },
+          {
+            "name": "Developer access",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "heading": "Account help",
+        "links": [
+          {
+            "label": "Support",
+            "to": "/support"
+          },
+          {
+            "label": "Privacy Policy",
+            "to": "/legal/privacy"
+          }
+        ]
+      }
+    ]
+  }
+}

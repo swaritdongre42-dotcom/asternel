@@ -1,0 +1,18 @@
+:root {
+  --bg: #edf0ee; --surface: #f7f9f8; --ink: #17201d; --muted: #4f5c58; --line: #c3ccc8;
+  --accent: #0b6b5b; --accent-ink: #ffffff; --focus: #0b6b5b; --danger: #b3261e;
+  --dev-fg: #7a4f00; --dev-bg: #fbefd2;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2.5rem; --s7: 4rem;
+  --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.25rem;
+  --t-xl: clamp(1.5rem, 3vw, 2rem); --t-xxl: clamp(2rem, 5vw, 3.1rem);
+  --radius: 3px; --measure: 68ch; --maxw: 1160px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0f1416; --surface: #161d20; --ink: #e4ebe8; --muted: #9ba9a5; --line: #2a3539;
+  --accent: #56c7a8; --accent-ink: #0b1412; --focus: #56c7a8; --danger: #ff9a8f;
+  --dev-fg: #f0c36a; --dev-bg: #2b2410;
+  color-scheme: dark;
+}

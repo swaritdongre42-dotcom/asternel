@@ -1,0 +1,363 @@
+{
+  "name": "Asternel",
+  "legalName": "Asternel Corporation",
+  "tagline": "Apps, games, tools and an operating system",
+  "description": "Asternel is an independent technology ecosystem in development: apps, games, developer tools and an operating system. Every project shows its real status.",
+  "domain": "[ASTERNEL_DOMAIN]",
+  "contacts": {
+    "support": "[OFFICIAL_SUPPORT_EMAIL]",
+    "legal": "[LEGAL_EMAIL]",
+    "privacy": "[PRIVACY_EMAIL]",
+    "security": "[SECURITY_EMAIL]",
+    "careers": "[CAREERS_EMAIL]"
+  },
+  "entity": "Legal entity registration details will be published following formal registration.",
+  "primaryNav": [
+    {
+      "label": "Apps",
+      "to": "/apps"
+    },
+    {
+      "label": "Games",
+      "to": "/games"
+    },
+    {
+      "label": "Tools",
+      "to": "/tools"
+    },
+    {
+      "label": "OS",
+      "to": "/os"
+    }
+  ],
+  "secondaryNav": [
+    {
+      "label": "Community",
+      "to": "/community"
+    },
+    {
+      "label": "Developers",
+      "to": "/developers"
+    },
+    {
+      "label": "Support",
+      "to": "/support"
+    },
+    {
+      "label": "Careers",
+      "to": "/careers"
+    },
+    {
+      "label": "About",
+      "to": "/about"
+    }
+  ],
+  "accountNav": {
+    "label": "Account",
+    "to": "/account"
+  },
+  "footerGroups": [
+    {
+      "title": "Ecosystem",
+      "links": [
+        {
+          "label": "Apps",
+          "to": "/apps"
+        },
+        {
+          "label": "Games",
+          "to": "/games"
+        },
+        {
+          "label": "Tools",
+          "to": "/tools"
+        },
+        {
+          "label": "Asternel OS",
+          "to": "/os"
+        },
+        {
+          "label": "Updates",
+          "to": "/updates"
+        }
+      ]
+    },
+    {
+      "title": "Platform",
+      "links": [
+        {
+          "label": "Developers",
+          "to": "/developers"
+        },
+        {
+          "label": "Community",
+          "to": "/community"
+        },
+        {
+          "label": "Support",
+          "to": "/support"
+        },
+        {
+          "label": "Security",
+          "to": "/security"
+        },
+        {
+          "label": "Account",
+          "to": "/account"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "About",
+          "to": "/about"
+        },
+        {
+          "label": "Careers",
+          "to": "/careers"
+        },
+        {
+          "label": "Legal center",
+          "to": "/legal"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Terms of Service",
+          "to": "/legal/terms"
+        },
+        {
+          "label": "Privacy Policy",
+          "to": "/legal/privacy"
+        },
+        {
+          "label": "Cookie Policy",
+          "to": "/legal/cookies"
+        },
+        {
+          "label": "Cookie preferences",
+          "to": "/legal/cookie-preferences"
+        },
+        {
+          "label": "Security disclosure",
+          "to": "/legal/security-disclosure"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "key": "apps",
+      "label": "Apps",
+      "to": "/apps",
+      "blurb": "Applications built within the ecosystem. Currently GC and KIKI.",
+      "icon": "apps",
+      "cta": "Explore Apps"
+    },
+    {
+      "key": "games",
+      "label": "Games",
+      "to": "/games",
+      "blurb": "Game projects. Currently Night Log, an open-world horror investigation game.",
+      "icon": "games",
+      "cta": "Explore Games"
+    },
+    {
+      "key": "tools",
+      "label": "Tools",
+      "to": "/tools",
+      "blurb": "Developer tools. Currently Let-It, a concept for working with project and site files.",
+      "icon": "tools",
+      "cta": "Explore Tools"
+    },
+    {
+      "key": "os",
+      "label": "OS",
+      "to": "/os",
+      "blurb": "Asternel OS, an independent operating system project in development.",
+      "icon": "os",
+      "cta": "Explore OS"
+    }
+  ],
+  "platform": [
+    {
+      "label": "Developers",
+      "to": "/developers",
+      "blurb": "Planned documentation, APIs, SDKs and CLI tools. None are live yet.",
+      "icon": "developers",
+      "cta": "View developer plans"
+    },
+    {
+      "label": "Community",
+      "to": "/community",
+      "blurb": "Announcements are on the Updates page. Discussion spaces are planned.",
+      "icon": "community",
+      "cta": "Open community"
+    },
+    {
+      "label": "Security",
+      "to": "/security",
+      "blurb": "What exists today, how to report a vulnerability, and what Asternel does not claim.",
+      "icon": "security",
+      "cta": "Open Security Center"
+    },
+    {
+      "label": "Support",
+      "to": "/support",
+      "blurb": "Help Center, FAQ and a validated contact form.",
+      "icon": "support",
+      "cta": "Open support"
+    }
+  ],
+  "statuses": {
+    "available": {
+      "label": "Available",
+      "meaning": "A real release exists and can be used."
+    },
+    "in-development": {
+      "label": "In development",
+      "meaning": "Being built. No public release unless stated."
+    },
+    "concept": {
+      "label": "Concept",
+      "meaning": "A defined direction. Scope and functionality are not final."
+    },
+    "planned": {
+      "label": "Planned",
+      "meaning": "Intended, but not yet started or announced."
+    }
+  },
+  "updateCategories": {
+    "announcement": "Announcement",
+    "app": "Apps",
+    "game": "Games",
+    "tool": "Tools",
+    "os": "OS",
+    "website": "Website",
+    "security": "Security"
+  },
+  "supportCategories": [
+    "Account help",
+    "App support",
+    "Game support",
+    "Tool support",
+    "OS support",
+    "Bug report",
+    "Something else"
+  ],
+  "relatedCatalog": {
+    "updates-apps": {
+      "label": "App updates",
+      "to": "/updates?category=app",
+      "icon": "updates",
+      "note": "Development news for Asternel apps."
+    },
+    "support-apps": {
+      "label": "App support",
+      "to": "/support?type=App%20support",
+      "icon": "support",
+      "note": "Questions and bug reports for Asternel apps."
+    },
+    "directory-apps": {
+      "label": "All apps",
+      "to": "/apps",
+      "icon": "list",
+      "note": "Every Asternel app and its stage."
+    },
+    "updates-games": {
+      "label": "Game updates",
+      "to": "/updates?category=game",
+      "icon": "updates",
+      "note": "Development news for Asternel games."
+    },
+    "support-games": {
+      "label": "Game support",
+      "to": "/support?type=Game%20support",
+      "icon": "support",
+      "note": "Questions and bug reports for Asternel games."
+    },
+    "directory-games": {
+      "label": "All games",
+      "to": "/games",
+      "icon": "list",
+      "note": "Every Asternel game and its stage."
+    },
+    "updates-tools": {
+      "label": "Tool updates",
+      "to": "/updates?category=tool",
+      "icon": "updates",
+      "note": "Development news for Asternel tools."
+    },
+    "support-tools": {
+      "label": "Tool support",
+      "to": "/support?type=Tool%20support",
+      "icon": "support",
+      "note": "Questions and bug reports for Asternel tools."
+    },
+    "directory-tools": {
+      "label": "All tools",
+      "to": "/tools",
+      "icon": "list",
+      "note": "Every Asternel tool and its stage."
+    },
+    "updates-os": {
+      "label": "OS updates",
+      "to": "/updates?category=os",
+      "icon": "updates",
+      "note": "Development news for Asternel OS."
+    },
+    "support-os": {
+      "label": "OS support",
+      "to": "/support?type=OS%20support",
+      "icon": "support",
+      "note": "Questions and bug reports for Asternel OS."
+    },
+    "community": {
+      "label": "Community",
+      "to": "/community",
+      "icon": "community",
+      "note": "Announcements and planned discussion spaces."
+    },
+    "developers": {
+      "label": "Developers",
+      "to": "/developers",
+      "icon": "developers",
+      "note": "Planned documentation, APIs and SDKs."
+    },
+    "security": {
+      "label": "Security Center",
+      "to": "/security",
+      "icon": "security",
+      "note": "Security approach and vulnerability reporting."
+    },
+    "os-page": {
+      "label": "Asternel OS",
+      "to": "/os",
+      "icon": "os",
+      "note": "Current stage and planned documentation."
+    },
+    "account-page": {
+      "label": "Account help",
+      "to": "/account",
+      "icon": "account",
+      "note": "What the Asternel Account will cover."
+    },
+    "updates-all": {
+      "label": "All updates",
+      "to": "/updates",
+      "icon": "updates",
+      "note": "Announcements and development updates."
+    },
+    "support-general": {
+      "label": "Support",
+      "to": "/support",
+      "icon": "support",
+      "note": "Help Center, FAQ and contact form."
+    }
+  }
+}

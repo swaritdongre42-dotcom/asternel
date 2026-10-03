@@ -1,0 +1,54 @@
+{
+  "title": "Tools",
+  "singular": "tool",
+  "description": "Asternel developer tools and their current development status.",
+  "items": [
+    {
+      "slug": "let-it",
+      "name": "Let-It",
+      "tagline": "A development concept for working with project and site files.",
+      "type": "Development tool",
+      "status": "concept",
+      "summary": "Let-It is a development and project-editing concept focused on project and site files and development workflows. It is intended to become part of the Asternel developer tools.",
+      "platforms": null,
+      "release": null,
+      "sections": [
+        {
+          "heading": "Information that will be published here",
+          "body": [
+            "Nothing below exists yet. Each item appears when it has real content."
+          ],
+          "items": [
+            {
+              "name": "Features",
+              "status": "planned"
+            },
+            {
+              "name": "Supported platforms",
+              "status": "planned"
+            },
+            {
+              "name": "Documentation",
+              "status": "planned"
+            },
+            {
+              "name": "Releases and downloads",
+              "status": "planned"
+            },
+            {
+              "name": "Changelog",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "updates-tools",
+        "directory-tools",
+        "developers",
+        "support-tools"
+      ]
+    }
+  ],
+  "verb": "View"
+}

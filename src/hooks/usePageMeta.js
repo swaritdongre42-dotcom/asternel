@@ -1,0 +1,28 @@
+import { useEffect } from 'react';
+import site from '../config/site.json';
+
+const setMeta = (attr, name, content) => {
+  let el = document.head.querySelector(`meta[${attr}="${name}"]`);
+  if (!el) { el = document.createElement('meta'); el.setAttribute(attr, name); document.head.appendChild(el); }
+  el.setAttribute('content', content);
+};
+
+export default function usePageMeta({ title, description = '', path = null }) {
+  useEffect(() => {
+    const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+    document.title = full;
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', full);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:site_name', site.name);
+    setMeta('name', 'twitter:card', 'summary');
+    const base = /^https?:\/\//.test(site.domain) ? site.domain.replace(/\/$/, '') : null;
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (base && path !== null) {
+      if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+      link.href = base + path;
+      setMeta('property', 'og:url', base + path);
+    } else link?.remove();
+  }, [title, description, path]);
+}

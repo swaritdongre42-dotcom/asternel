@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "version": "0.1-draft",
+    "effective": "[EFFECTIVE_DATE - set at publication]",
+    "updated": "2026-10-03",
+    "review": "Initial framework. Not yet reviewed by a lawyer. It must receive professional legal review before production use, and having these pages does not by itself make Asternel legally compliant.",
+    "entity": "Legal entity registration details will be published following formal registration.",
+    "entityDetails": "[REGISTERED_ENTITY_DETAILS - TO BE ADDED AFTER REGISTRATION]"
+  },
+  "documents": [
+    {
+      "slug": "terms",
+      "title": "Terms of Service",
+      "summary": "Terms for using this website.",
+      "sections": [
+        {
+          "heading": "Status of the service",
+          "body": [
+            "Asternel's website and projects are under development. Features, availability and pricing may change."
+          ]
+        },
+        {
+          "heading": "Use of the site",
+          "body": [
+            "Use this site lawfully. Do not attempt to disrupt it or access it without authorization."
+          ]
+        },
+        {
+          "heading": "Project-specific terms",
+          "body": [
+            "Individual apps, games and tools may carry their own terms or license agreement when released."
+          ]
+        },
+        {
+          "heading": "Intellectual property",
+          "body": [
+            "Content on this site belongs to Asternel or its licensors. Do not copy or redistribute it except as permitted by law or in writing."
+          ]
+        },
+        {
+          "heading": "Disclaimers",
+          "body": [
+            "Information on this site is provided as is while projects are in development. It may be incomplete or change without notice."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "These terms may change. The version and last-updated date above identify the current text."
+          ]
+        },
+        {
+          "heading": "Governing law",
+          "body": [
+            "[GOVERNING_LAW_JURISDICTION - to be set with legal counsel after registration]"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "summary": "What this site collects and how to make privacy requests.",
+      "sections": [
+        {
+          "heading": "What this site collects",
+          "body": [
+            "This website does not run analytics, advertising or tracking. It stores your consent choices in your browser's local storage and, only if you allow functional storage, your theme choice."
+          ]
+        },
+        {
+          "heading": "Information you send us",
+          "body": [
+            "If support submissions are connected, the category, email, subject and message you enter are sent to Asternel so it can respond. Until then nothing is sent."
+          ]
+        },
+        {
+          "heading": "Access, export and deletion",
+          "body": [
+            "Request access, export or deletion of personal data at [PRIVACY_EMAIL]. Detailed request procedures will be published before accounts launch."
+          ]
+        },
+        {
+          "heading": "Retention",
+          "body": [
+            "Retention periods will be defined and published before personal data is collected through accounts or support systems."
+          ]
+        },
+        {
+          "heading": "Third-party services",
+          "body": [
+            "This site loads no third-party scripts, fonts or trackers. Any service added later will be listed here before it is used."
+          ]
+        },
+        {
+          "heading": "Children",
+          "body": [
+            "This site is not directed at children and does not knowingly collect their personal information."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "Changes to this policy are identified by the version and last-updated date above."
+          ]
+        },
+        {
+          "heading": "Responsible entity",
+          "body": [
+            "[REGISTERED_ENTITY_DETAILS - TO BE ADDED AFTER REGISTRATION]"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "title": "Cookie Policy",
+      "summary": "What is stored in your browser and how to change it.",
+      "sections": [
+        {
+          "heading": "What is stored",
+          "body": [
+            "Essential: asternel.consent.v1 (local storage) records your choices.",
+            "Functional: asternel.theme (local storage) remembers your light or dark theme, only with your permission.",
+            "Analytics and marketing: not used."
+          ]
+        },
+        {
+          "heading": "Changing your choice",
+          "body": [
+            "You can allow or withdraw functional storage at any time."
+          ],
+          "links": [
+            {
+              "label": "Cookie preferences",
+              "to": "/legal/cookie-preferences"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "acceptable-use",
+      "title": "Acceptable Use Policy",
+      "summary": "What is not allowed on Asternel services.",
+      "sections": [
+        {
+          "heading": "Prohibited conduct",
+          "body": [
+            "Unlawful activity. Overloading or disrupting services. Attempting unauthorized access. Distributing malware. Harassment or exploitation of others."
+          ]
+        },
+        {
+          "heading": "Enforcement",
+          "body": [
+            "Asternel may restrict access to its services for violations."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "community-guidelines",
+      "title": "Community Guidelines",
+      "summary": "Expectations for Asternel community spaces.",
+      "sections": [
+        {
+          "heading": "Standards",
+          "body": [
+            "Community spaces are not open yet. When they open: be respectful, no harassment or hate, no illegal content, no spam."
+          ]
+        },
+        {
+          "heading": "Moderation",
+          "body": [
+            "Moderation processes will be published when community platforms launch."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "copyright",
+      "title": "Copyright Policy",
+      "summary": "Respect for copyright and how to report infringement.",
+      "sections": [
+        {
+          "heading": "Respect for copyright",
+          "body": [
+            "Asternel respects intellectual property rights. Do not post material you do not have the right to share."
+          ]
+        },
+        {
+          "heading": "Reporting infringement",
+          "body": [
+            "Send notices to [LEGAL_EMAIL] identifying the work, where the material is, your contact details and a statement made in good faith. A formal notice procedure will follow legal review."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "trademark",
+      "title": "Trademark Policy",
+      "summary": "Use of Asternel names.",
+      "sections": [
+        {
+          "heading": "Names",
+          "body": [
+            "Asternel, GC, KIKI, Let-It, Night Log and Asternel OS are used as project and brand identifiers. No trademark registration is claimed at this time."
+          ]
+        },
+        {
+          "heading": "Use",
+          "body": [
+            "Do not use these names in a way that suggests endorsement or affiliation without permission."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "refunds",
+      "title": "Refund Policy",
+      "summary": "Refund terms.",
+      "sections": [
+        {
+          "heading": "Current status",
+          "body": [
+            "Asternel does not currently sell products or subscriptions, so no refund terms apply. A refund policy will be published before any paid product or service launches."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "eula",
+      "title": "End User License Agreement",
+      "summary": "License terms for Asternel software.",
+      "sections": [
+        {
+          "heading": "Current status",
+          "body": [
+            "No Asternel software has been released for installation. A license agreement will be published with the first release of each product."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "security-disclosure",
+      "title": "Security Disclosure",
+      "summary": "How to report vulnerabilities responsibly.",
+      "sections": [
+        {
+          "heading": "Reporting",
+          "body": [
+            "Report suspected vulnerabilities to [SECURITY_EMAIL]. Include the affected page or product, steps to reproduce, and the impact.",
+            "Do not access other people's data, disrupt services, or disclose publicly before Asternel has had reasonable time to respond."
+          ]
+        },
+        {
+          "heading": "What to expect",
+          "body": [
+            "No bug bounty program exists. Response timelines will be published once the security contact is staffed."
+          ],
+          "links": [
+            {
+              "label": "Security Center",
+              "to": "/security"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "open-source",
+      "title": "Open-source notices",
+      "summary": "Open-source software used by Asternel.",
+      "sections": [
+        {
+          "heading": "This website",
+          "body": [
+            "Built with React, React Router and Vite, and set in IBM Plex fonts (SIL Open Font License). Full license texts accompany each package."
+          ]
+        },
+        {
+          "heading": "Products",
+          "body": [
+            "Notices for open-source software in released Asternel products will be listed per release."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "third-party",
+      "title": "Third-party notices",
+      "summary": "Third-party services and components.",
+      "sections": [
+        {
+          "heading": "Current status",
+          "body": [
+            "This website loads no third-party services at runtime. Third-party components and services will be listed here as they are added."
+          ]
+        }
+      ]
+    }
+  ]
+}
