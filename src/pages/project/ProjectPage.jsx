@@ -10,7 +10,7 @@ import RelatedLinks from '../../components/RelatedLinks.jsx';
 import Icon from '../../components/Icon.jsx';
 import NotFoundPage from '../notfound/NotFoundPage.jsx';
 
-const STAGE_TEXT = { 'in-development': 'in development', concept: 'at concept stage', planned: 'planned' };
+const STAGE_TEXT = { preparing: 'in release preparation', 'in-development': 'in development', concept: 'at concept stage', planned: 'planned' };
 
 export default function ProjectPage({ category }) {
   const { slug } = useParams();
@@ -61,9 +61,9 @@ export default function ProjectPage({ category }) {
             <h2 id="dl-h">Downloads</h2>
             {p.downloads.length > 0 ? (
               <ul className="rows">{p.downloads.map((d) => (
-                <li key={d.url}><a className="row-name" href={d.url} rel="noopener noreferrer">{d.label}{/^https?:/.test(d.url) && <Icon name="external" />}</a>{d.platform && <span className="row-note">{d.platform}</span>}</li>
+                <li key={d.url}><a className="row-name" href={d.url} rel="noopener noreferrer">{d.label}{/^https?:/.test(d.url) && <Icon name="external" />}</a>{d.platform && <span className="row-note">{d.platform}</span>}{d.sha256 && <span className="row-note">SHA-256: <code>{d.sha256}</code></span>}</li>
               ))}</ul>
-            ) : <p>No downloads are available. A download appears here only when a real release exists.</p>}
+            ) : <p className={p.downloadsNote ? 'callout' : undefined}>{p.downloadsNote || 'No downloads are available. A download appears here only when a real release exists.'}</p>}
           </section>
           <section className="block" aria-labelledby="rel-h">
             <h2 id="rel-h">Releases and changelog</h2>

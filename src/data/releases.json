@@ -1,1 +1,29 @@
-[]
+
+[
+  {
+    "project": "asternel-code",
+    "version": "1.0.0",
+    "date": "2026-10-16",
+    "channel": "stable",
+    "notes": [
+      "First official public release of Asternel Code for Windows x64.",
+      "Code editing with syntax highlighting for supported languages.",
+      "Workspace Explorer, workspace search, and workspace profiles.",
+      "Integrated terminal, Git tools, and supported build and run actions.",
+      "Project intelligence tools and a code library for snippets and templates.",
+      "Customizable appearance, themes, and wallpapers."
+    ],
+    "downloads": [
+      {
+        "label": "Windows x64 Installer (.exe)",
+        "url": "https://github.com/swaritdongre42-dotcom/asternel-code-releases/releases/download/v1.0.0/Asternel.Code_1.0.0_x64-setup.exe",
+        "platform": "Windows x64"
+      },
+      {
+        "label": "Windows x64 Installer (.msi)",
+        "url": "https://github.com/swaritdongre42-dotcom/asternel-code-releases/releases/download/v1.0.0/Asternel.Code_1.0.0_x64_en-US.msi",
+        "platform": "Windows x64"
+      }
+    ]
+  }
+]

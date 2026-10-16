@@ -2,7 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const rd = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const site = rd('../src/config/site.json');
 const legal = rd('../src/data/legal.json');
-const base = /^https?:\/\//.test(site.domain) ? site.domain.replace(/\/$/, '') : null;
+const base = /^https?:\/\//.test(site.domain)
+  ? site.domain.replace(/\/$/, '')
+  : site.domain && !site.domain.includes('[ASTERNEL_DOMAIN]')
+    ? `https://${site.domain.replace(/\/$/, '')}`
+    : null;
 if (!base) { console.warn('[seo] "domain" in src/config/site.json is still a placeholder; sitemap not generated.'); process.exit(0); }
 const dirs = ['apps', 'games', 'tools'].flatMap((c) => [`/${c}`, ...rd(`../src/data/${c}.json`).items.map((i) => `/${c}/${i.slug}`)]);
 const paths = ['/', '/os', '/community', '/developers', '/support', '/careers', '/about', '/account', '/security', '/updates', '/legal', '/legal/cookie-preferences', ...legal.documents.map((d) => `/legal/${d.slug}`), ...dirs];

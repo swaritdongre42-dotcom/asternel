@@ -1,6 +1,19 @@
 [
   {
-    "id": "2026-10-03-website-foundation", "date": "2026-10-03", "category": "website", "projects": [],
+    "id": "2026-10-14-asternel-code-page",
+    "date": "2026-10-14",
+    "category": "tool",
+    "projects": [
+      "asternel-code"
+    ],
+    "title": "Asternel Code page added",
+    "body": "Asternel Code, Asternel's desktop code editor, now has a page under Tools. Its first public release is planned for Windows. The installer is not published yet, and this page will show the release when it is."
+  },
+  {
+    "id": "2026-10-03-website-foundation",
+    "date": "2026-10-03",
+    "category": "website",
+    "projects": [],
     "title": "Website foundation in progress",
     "body": "The Asternel website now has directories for apps, games and tools, an OS page, a stage label on every project, and structured legal and security pages. Releases and downloads will appear only when they exist.",
     "link": "/about"

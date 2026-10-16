@@ -3,7 +3,7 @@
   "legalName": "Asternel Corporation",
   "tagline": "Apps, games, tools and an operating system",
   "description": "Asternel is an independent technology ecosystem in development: apps, games, developer tools and an operating system. Every project shows its real status.",
-  "domain": "[ASTERNEL_DOMAIN]",
+  "domain": "asternel.vercel.app",
   "contacts": {
     "support": "[OFFICIAL_SUPPORT_EMAIL]",
     "legal": "[LEGAL_EMAIL]",
@@ -171,7 +171,7 @@
       "key": "tools",
       "label": "Tools",
       "to": "/tools",
-      "blurb": "Developer tools. Currently Let-It, a concept for working with project and site files.",
+      "blurb": "Developer tools, including Asternel Code, a desktop code editor available for Windows x64, and Let-It, a concept.",
       "icon": "tools",
       "cta": "Explore Tools"
     },
@@ -218,6 +218,10 @@
     "available": {
       "label": "Available",
       "meaning": "A real release exists and can be used."
+    },
+    "preparing": {
+      "label": "Release in preparation",
+      "meaning": "The product exists and a public release is being prepared. No download is published yet."
     },
     "in-development": {
       "label": "In development",
@@ -358,6 +362,12 @@
       "to": "/support",
       "icon": "support",
       "note": "Help Center, FAQ and contact form."
+    },
+    "feedback-bugs": {
+      "label": "Report a bug or send feedback",
+      "to": "/support?type=Bug%20report",
+      "icon": "support",
+      "note": "Bug reports and feedback about Asternel tools."
     }
   }
 }

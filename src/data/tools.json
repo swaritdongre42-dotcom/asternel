@@ -3,6 +3,125 @@
   "singular": "tool",
   "description": "Asternel developer tools and their current development status.",
   "items": [
+
+{
+  "slug": "asternel-code",
+  "name": "Asternel Code",
+  "tagline": "Asternel's desktop code editor.",
+  "type": "Desktop code editor",
+  "status": "available",
+  "summary": "Asternel Code is Asternel's desktop code editor and IDE, now available for Windows x64 in version 1.0.0.",
+  "platforms": [
+    "Windows x64"
+  ],
+  "release": "1.0.0",
+  "downloadsNote": "Asternel Code v1.0.0 is available for Windows x64. Choose an installer below to get started.",
+  "sections": [
+    {
+      "heading": "Features",
+      "body": [
+        "These capabilities have been confirmed in the application. Asternel Code v1.0.0 is available for Windows x64. Future capabilities will be listed here only after they are confirmed."
+      ]
+    },
+    {
+      "heading": "Editor and workspace",
+      "items": [
+        {
+          "name": "Code editing",
+          "note": "CodeMirror-based editor with syntax highlighting for supported languages, including JavaScript, HTML, CSS, JSON, Python, C++, Java and Rust."
+        },
+        {
+          "name": "Workspace Explorer",
+          "note": "Browse and work with project files."
+        },
+        {
+          "name": "Workspace Search",
+          "note": "Search across project files."
+        },
+        {
+          "name": "Workspace Profiles",
+          "note": "Customize workspace configurations."
+        }
+      ]
+    },
+    {
+      "heading": "Development workflow",
+      "items": [
+        {
+          "name": "Integrated Terminal",
+          "note": "Run commands from within the development environment."
+        },
+        {
+          "name": "Git Tools",
+          "note": "Access Git-related workspace functionality."
+        },
+        {
+          "name": "Build and Run",
+          "note": "Run supported build and execution actions."
+        },
+        {
+          "name": "Project Intelligence",
+          "note": "Inspect code symbols, imports and project relationships."
+        },
+        {
+          "name": "Code Library",
+          "note": "Reusable code snippets and starter templates."
+        }
+      ]
+    },
+    {
+      "heading": "Personalization",
+      "items": [
+        {
+          "name": "Appearance Studio",
+          "note": "Personalize the editor's appearance and themes."
+        },
+        {
+          "name": "Theme Color Lab",
+          "note": "Customize the interface's color palette."
+        },
+        {
+          "name": "Wallpaper Customization",
+          "note": "Use supported image and video wallpapers."
+        }
+      ]
+    },
+    {
+      "heading": "Windows release",
+      "items": [
+        {
+          "name": "Windows installer",
+          "status": "available",
+          "note": "Asternel Code v1.0.0 is available for Windows x64. Download the EXE or MSI installer from the official release page."
+        }
+      ]
+    },
+    {
+      "heading": "Feedback and support",
+      "body": [
+        "Use the support form to ask a question or report a problem. Choose Bug report for problems and feedback, or Tool support for questions."
+      ],
+      "links": [
+        {
+          "label": "Report a bug or send feedback",
+          "to": "/support?type=Bug%20report"
+        },
+        {
+          "label": "Tool support",
+          "to": "/support?type=Tool%20support"
+        }
+      ]
+    }
+  ],
+  "related": [
+    "updates-tools",
+    "directory-tools",
+    "feedback-bugs",
+    "developers",
+    "support-tools"
+  ]
+},
+
     {
       "slug": "let-it",
       "name": "Let-It",

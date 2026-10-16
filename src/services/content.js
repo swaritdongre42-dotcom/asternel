@@ -16,7 +16,9 @@ const newestFirst = (a, b) => b.date.localeCompare(a.date);
 export const releasesFor = (slug) => releases.filter((r) => r.project === slug).sort(newestFirst);
 const enrich = (p) => {
   const latest = releasesFor(p.slug)[0];
-  return { ...p, version: latest?.version || null, downloads: latest?.downloads || [] };
+  // Only https links are ever exposed. A project becomes 'available' automatically once its newest release has one.
+  const downloads = (latest?.downloads || []).filter((d) => /^https:\/\//.test(d.url));
+  return { ...p, version: latest?.version || null, downloads, status: downloads.length ? 'available' : p.status };
 };
 const directories = Object.fromEntries(
   Object.entries({ apps, games, tools }).map(([c, d]) => [c, { ...d, items: d.items.map(enrich) }])

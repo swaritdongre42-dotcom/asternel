@@ -147,3 +147,6 @@ textarea { min-height: 9rem; resize: vertical; }
 .related .icon { color: var(--accent); }
 .related .icon-end { color: var(--muted); }
 .row-name .icon { margin-left: .4em; }
+/* release states */
+.badge[data-status='preparing'] { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.row-note code { overflow-wrap: anywhere; }
