@@ -27,4 +27,11 @@ Add one entry to `src/data/releases.json`. That is the only place the installer 
 ]
 ```
 
-Only `https://` download URLs are shown. Also list the confirmed features in `src/data/tools.json` (the "Features" section's `items`) and add the official logo as `src/assets/projects/asternel-code/logo.svg`.
+Only `https://` download URLs are shown. Confirmed features live in the Asternel Code sections of `src/data/tools.json`; add a feature only after it is verified. Add the official logo as `src/assets/projects/asternel-code/logo.svg`.
+
+## Asternel Code logo and screenshots
+
+- Logo: `src/assets/projects/asternel-code/logo.svg` (or `.png` / `.webp`), optional `logo-dark.svg`. It appears next to the page heading automatically.
+- Screenshots: `public/screenshots/asternel-code/`. Real screenshots only. Filenames (all `.png`, lowercase): `editor.png` (large main preview), `explorer.png`, `terminal.png`, `search.png`, `git.png`, `project-intelligence.png`, `code-library.png`, `appearance-studio.png`, `theme-color-lab.png`, `wallpaper.png`. Only files that exist are shown. To use `.webp`/`.jpg` or add more, edit `media.screenshots` in `src/data/tools.json`.
+- Check what is in place: `node scripts/check-assets.mjs`. Filenames are case-sensitive on Vercel.
+- Tip: capture at the app's normal window size and keep each image under about 1 MB (about 2000 px wide is plenty).

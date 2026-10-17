@@ -6,6 +6,8 @@ import usePageMeta from '../../hooks/usePageMeta.js';
 import PageHeader from '../../components/PageHeader.jsx';
 import Sections from '../../components/Sections.jsx';
 import UpdateItem from '../../components/UpdateItem.jsx';
+import { ProjectGallery, ProjectPreview } from '../../components/ProjectMedia.jsx';
+import useProjectMedia from '../../hooks/useProjectMedia.js';
 import RelatedLinks from '../../components/RelatedLinks.jsx';
 import Icon from '../../components/Icon.jsx';
 import NotFoundPage from '../notfound/NotFoundPage.jsx';
@@ -17,6 +19,7 @@ export default function ProjectPage({ category }) {
   const dir = getDirectory(category);
   const p = getProject(category, slug);
   usePageMeta(p ? { title: p.name, description: p.summary, path: `/${category}/${slug}` } : { title: 'Page not found' });
+  const media = useProjectMedia(p?.media);
   if (!p) return <NotFoundPage />;
 
   const noun = dir.singular;
@@ -41,6 +44,7 @@ export default function ProjectPage({ category }) {
   return (
     <>
       <PageHeader crumbs={[{ label: dir.title, to: `/${category}` }, { label: p.name }]} title={p.name} mark={{ slug: p.slug, name: p.name }} type={p.genre || p.type} status={p.status} intro={p.tagline} />
+      <ProjectPreview shot={media.featured} />
       <div className="wrap detail">
         <div className="detail-main">
           <section className="block" aria-labelledby="ov-h">
@@ -56,6 +60,7 @@ export default function ProjectPage({ category }) {
               <Link className="btn btn-ghost" to={supportTo}>Open {noun} support</Link>
             </p>
           </section>
+          <ProjectGallery shots={media.gallery} />
           <Sections sections={p.sections} />
           <section className="block" id="downloads" aria-labelledby="dl-h">
             <h2 id="dl-h">Downloads</h2>
