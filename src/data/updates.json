@@ -1,13 +1,13 @@
 [
   {
-    "id": "2026-10-14-asternel-code-page",
-    "date": "2026-10-14",
+    "id": "2026-11-24-asternel-code-page",
+    "date": "2026-11-24",
     "category": "tool",
     "projects": [
       "asternel-code"
     ],
-    "title": "Asternel Code page added",
-    "body": "Asternel Code, Asternel's desktop code editor, now has a page under Tools. Its first public release is planned for Windows. The installer is not published yet, and this page will show the release when it is."
+    "title": "Asternel Code 2.1.0 is Released",
+    "body": "Download the latest release from the Download button. Other releases ae on github..."
   },
   {
     "id": "2026-10-03-website-foundation",
