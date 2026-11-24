@@ -9,7 +9,7 @@
       "tagline": "Asternel's desktop code editor.",
       "type": "Desktop code editor",
       "status": "preparing",
-      "summary": "Asternel Code is Asternel's desktop code editor and IDE. Its first public release is planned for Windows and is in preparation.",
+      "summary": "Asternel Code is Asternel's desktop code editor and IDE.",
       "platforms": [
         "Windows (first public release)"
       ],
@@ -19,7 +19,7 @@
         {
           "heading": "Features",
           "body": [
-            "These capabilities have been confirmed in the application. Asternel Code is not released yet, so none of them can be downloaded or used today. More features are added here only after they are confirmed."
+            "Lightweight desktop code editor, Multi-language support Syntax highlighting, C# and Unity script editing C and C++ support Python and Java support JavaScript and TypeScript support"
           ]
         },
         {
@@ -90,8 +90,8 @@
           "items": [
             {
               "name": "Windows installer",
-              "status": "preparing",
-              "note": "Not yet published. Supported Windows versions and system requirements will be listed here with the release."
+              "status": "Available",
+              "note": "The Windows installer is published supported versions are not clarified."
             }
           ]
         },
