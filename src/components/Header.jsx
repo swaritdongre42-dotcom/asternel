@@ -1,34 +1,40 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import site from '../config/site.json';
-import { currentTheme, toggleTheme } from '../services/preferences.js';
 import Icon from './Icon.jsx';
+
+const NAV = [
+  { label: 'Downloads', to: '/downloads' },
+  { label: 'About', to: '/about' },
+  { label: 'Community', to: '/community' },
+  { label: 'Updates', to: '/updates' },
+  { label: 'Support', to: '/support' }
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState(currentTheme());
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onKey = (event) => event.key === 'Escape' && setOpen(false);
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
-  const link = (n) => <NavLink key={n.to} to={n.to} className="nav-link">{n.label}</NavLink>;
-  const next = theme === 'dark' ? 'light' : 'dark';
+
   return (
     <header className="site-header">
       <div className="wrap bar">
-        <Link to="/" className="wordmark" aria-label="Asternel home">Asternel</Link>
-        <nav id="site-nav" className={`nav${open ? ' open' : ''}`} aria-label="Main">
-          <div className="nav-group">{site.primaryNav.map(link)}</div>
-          <div className="nav-group nav-secondary">{site.secondaryNav.map(link)}{link(site.accountNav)}</div>
+        <Link to="/" className="brand-lockup" aria-label="Asternel home">
+          <img src="/asternel-icon-master.png" alt="" className="brand-symbol" />
+          <span className="wordmark">ASTERNEL</span>
+        </Link>
+        <nav id="site-nav" className={`nav${open ? ' open' : ''}`} aria-label="Main navigation">
+          {NAV.map((item) => (
+            <NavLink key={item.to} to={item.to} className="nav-link">{item.label}</NavLink>
+          ))}
         </nav>
-        <button type="button" className="btn-quiet btn-theme" onClick={() => setTheme(toggleTheme())} aria-label={`Switch to ${next} theme`}>
-          <Icon name={next === 'dark' ? 'moon' : 'sun'} />{next === 'dark' ? 'Dark' : 'Light'}
-        </button>
-        <button type="button" className="btn-quiet menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)}>
-          <Icon name={open ? 'close' : 'menu'} />{open ? 'Close' : 'Menu'}
+        <Link className="header-cta" to="/downloads">Explore <Icon name="arrow-right" /></Link>
+        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>
+          <span>{open ? 'Close' : 'Menu'}</span><Icon name={open ? 'close' : 'menu'} />
         </button>
       </div>
     </header>
