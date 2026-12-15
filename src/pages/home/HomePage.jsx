@@ -4,11 +4,11 @@ import usePageMeta from '../../hooks/usePageMeta.js';
 import Icon from '../../components/Icon.jsx';
 
 const SOCIALS = [
-  { name: 'Instagram', handle: '@asternel.corp', short: 'IG', url: 'https://www.instagram.com/asternel.corp/' },
-  { name: 'Discord', handle: 'JOIN THE COMMUNITY', short: 'DC', url: 'https://discord.gg/9AWuC7ebeH' },
-  { name: 'Threads', handle: '', short: 'TH' },
-  { name: 'X', handle: '', short: 'X' },
-  { name: 'YouTube', handle: '', short: 'YT' }
+  { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/asternel.corp/' },
+  { name: 'Discord', icon: 'discord', url: 'https://discord.gg/9AWuC7ebeH' },
+  { name: 'Threads', icon: 'threads' },
+  { name: 'X', icon: 'x' },
+  { name: 'YouTube', icon: 'youtube' }
 ];
 
 export default function HomePage() {
@@ -70,16 +70,20 @@ export default function HomePage() {
         <div className="wrap social-inner">
           <div className="section-index"><span>04</span><span>STAY CONNECTED</span></div>
           <div className="social-heading"><div><p className="eyebrow">THE ASTERNEL NETWORK</p><h2 id="social-title">Follow the journey.</h2></div><p>Updates, announcements and conversations will live across our social channels.</p></div>
-          <div className="social-list">
+          <div className="social-list" aria-label="Asternel social channels">
             {SOCIALS.map((social) => (
               <div className="social-item" key={social.name}>
-                <span className="social-monogram">{social.short}</span>
-                <span className="social-name">{social.name}</span>
                 {social.url ? (
-                  <a className="social-status social-status--link" href={social.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit Asternel on ' + social.name}>{social.handle} ↗</a>
-                ) : social.handle ? (
-                  <span className="social-status">{social.handle}</span>
-                ) : null}
+                  <a className="social-icon-link" href={social.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit Asternel on ' + social.name}>
+                    <Icon name={social.icon} />
+                  </a>
+                ) : (
+                  <span className="social-icon-link social-icon-link--inactive" aria-label={social.name}>
+                    <Icon name={social.icon} />
+                  </span>
+                )}
+                <span className="social-name">{social.name}</span>
+                {social.url && <span className="social-status" aria-hidden="true">↗</span>}
               </div>
             ))}
           </div>
