@@ -17,7 +17,11 @@ export default function usePageMeta({ title, description = '', path = null }) {
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', site.name);
     setMeta('name', 'twitter:card', 'summary');
-    const base = /^https?:\/\//.test(site.domain) ? site.domain.replace(/\/$/, '') : null;
+    const base = /^https?:\/\//.test(site.domain)
+      ? site.domain.replace(/\/$/, '')
+      : site.domain && !site.domain.includes('[ASTERNEL_DOMAIN]')
+        ? `https://${site.domain.replace(/\/$/, '')}`
+        : null;
     let link = document.head.querySelector('link[rel="canonical"]');
     if (base && path !== null) {
       if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
