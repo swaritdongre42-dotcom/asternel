@@ -249,3 +249,45 @@ a.social-icon-link:hover { color: #000; background: #fff; border-color: #fff; tr
 .social-item { min-height: 0; display: block; border: 0; }
 .social-icon-link { width: clamp(3rem, 5vw, 4rem); height: clamp(3rem, 5vw, 4rem); }
 .social-icon-link .icon { width: 1.35rem; height: 1.35rem; }
+
+
+/* Spatial filament: a loose thread seen across a dark floor plane */
+.scroll-thread {
+  opacity: .52;
+  transform: perspective(1100px) rotateX(34deg) scale(1.18, 1.12);
+  transform-origin: 50% 58%;
+}
+.scroll-thread__shadow {
+  stroke: rgba(0,0,0,.98);
+  stroke-width: 2.2;
+  transform: translateY(1.4px);
+}
+.scroll-thread__base { stroke: rgba(255,255,255,.16); stroke-width: 1.15; }
+.scroll-thread__progress {
+  stroke: rgba(255,255,255,.96);
+  stroke-width: 1.3;
+  filter: drop-shadow(0 1px 2px rgba(255,255,255,.35)) drop-shadow(0 0 5px rgba(255,255,255,.3));
+}
+.scroll-thread__glint { stroke: rgba(255,255,255,.5); stroke-width: .4; }
+
+/* Social channels are represented by their marks only. */
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+}
+.social-item { display: block; min-height: 0; border: 0; }
+.social-icon-link {
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
+}
+.social-icon-link .icon { width: 1.35rem; height: 1.35rem; }
+.social-name, .social-status { display: none !important; }
+@media (max-width: 640px) {
+  .scroll-thread {
+    transform: perspective(900px) rotateX(22deg) scale(1.1, 1.08);
+    opacity: .38;
+  }
+}
