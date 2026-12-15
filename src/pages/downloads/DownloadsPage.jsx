@@ -39,7 +39,7 @@ export default function DownloadsPage() {
               <div className="download-list">
                 {items.map((item) => (
                   <article className="download-row" key={item.path}>
-                    <div><h3>{item.name}</h3><p>{item.summary}</p></div>
+                    <div><h3>{item.name}</h3><p>View project details and current release availability.</p></div>
                     <div className="download-row__status"><StatusBadge status={item.status} />{item.version ? <span className="mono">{item.version}</span> : <span className="mono muted-copy">No public release</span>}</div>
                     <Link className="download-row__link" to={item.path} aria-label={'View ' + item.name}>View project <Icon name="arrow-right" /></Link>
                   </article>
