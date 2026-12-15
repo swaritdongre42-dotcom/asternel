@@ -37,7 +37,6 @@ export default function ParticleField() {
           drift: (Math.random() - 0.5) * 0.12
         });
       }
-      draw(0);
     };
 
     const draw = (time) => {
@@ -80,6 +79,7 @@ export default function ParticleField() {
     const leave = () => { pointer = { x: -1000, y: -1000 }; };
     resize();
     if (!reduced) frame = window.requestAnimationFrame(draw);
+    else draw(0);
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('blur', leave);
