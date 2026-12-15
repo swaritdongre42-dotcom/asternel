@@ -6,9 +6,9 @@ import Icon from '../../components/Icon.jsx';
 const SOCIALS = [
   { name: 'Instagram', handle: '@asternel.corp', short: 'IG', url: 'https://www.instagram.com/asternel.corp/' },
   { name: 'Discord', handle: 'JOIN THE COMMUNITY', short: 'DC', url: 'https://discord.gg/9AWuC7ebeH' },
-  { name: 'Threads', handle: 'PROFILE LINK COMING SOON', short: 'TH' },
-  { name: 'X', handle: 'PROFILE LINK COMING SOON', short: 'X' },
-  { name: 'YouTube', handle: 'PROFILE LINK COMING SOON', short: 'YT' }
+  { name: 'Threads', handle: '', short: 'TH' },
+  { name: 'X', handle: '', short: 'X' },
+  { name: 'YouTube', handle: '', short: 'YT' }
 ];
 
 export default function HomePage() {
@@ -77,9 +77,9 @@ export default function HomePage() {
                 <span className="social-name">{social.name}</span>
                 {social.url ? (
                   <a className="social-status social-status--link" href={social.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit Asternel on ' + social.name}>{social.handle} ↗</a>
-                ) : (
+                ) : social.handle ? (
                   <span className="social-status">{social.handle}</span>
-                )}
+                ) : null}
               </div>
             ))}
           </div>
