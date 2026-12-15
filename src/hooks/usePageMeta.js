@@ -7,11 +7,13 @@ const setMeta = (attr, name, content) => {
   el.setAttribute('content', content);
 };
 
-export default function usePageMeta({ title, description = '', path = null }) {
+export default function usePageMeta({ title, description = '', path = null, noIndex = false }) {
   useEffect(() => {
     const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
     document.title = full;
     setMeta('name', 'description', description);
+    if (noIndex) setMeta('name', 'robots', 'noindex, follow');
+    else document.head.querySelector('meta[name="robots"]')?.remove();
     setMeta('property', 'og:title', full);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:type', 'website');
@@ -28,5 +30,5 @@ export default function usePageMeta({ title, description = '', path = null }) {
       link.href = base + path;
       setMeta('property', 'og:url', base + path);
     } else link?.remove();
-  }, [title, description, path]);
+  }, [title, description, path, noIndex]);
 }
