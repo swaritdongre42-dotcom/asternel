@@ -8,7 +8,7 @@
 .site-header { min-height: 5.5rem; background: rgba(5,5,5,.82); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(16px); }
 .bar { min-height: 5.5rem; display: flex; align-items: center; gap: 2rem; }
 .brand-lockup { display: inline-flex; align-items: center; gap: .85rem; color: #fff; text-decoration: none; margin-right: auto; }
-.brand-symbol { width: 2.1rem; height: 2.1rem; object-fit: contain; filter: grayscale(1) brightness(0) invert(1); }
+.brand-symbol { width: 2.1rem; height: 2.1rem; object-fit: contain; filter: grayscale(1) brightness(3) contrast(2); }
 .wordmark { font-size: .9rem; font-weight: 500; letter-spacing: .32em; }
 .nav { display: flex; align-items: center; gap: clamp(1.1rem, 2.5vw, 2.5rem); }
 .nav-link { display: inline-flex; align-items: center; min-height: 5.5rem; color: #bdbdbd; font-size: .78rem; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
@@ -44,7 +44,7 @@
 .hero-grid { position: absolute; inset: 0; z-index: -1; opacity: .19; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 100px 100px; mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 75%, transparent); }
 .hero-content { width: min(100%, 850px); text-align: center; position: relative; }
 .hero-kicker { margin-bottom: 2.6rem; }
-.hero-symbol { display: block; width: clamp(5.5rem, 12vw, 9.5rem); height: clamp(5.5rem, 12vw, 9.5rem); object-fit: contain; margin: 0 auto 2rem; filter: grayscale(1) brightness(0) invert(1) drop-shadow(0 0 28px rgba(255,255,255,.22)); animation: symbol-arrive 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.hero-symbol { display: block; width: clamp(5.5rem, 12vw, 9.5rem); height: clamp(5.5rem, 12vw, 9.5rem); object-fit: contain; margin: 0 auto 2rem; filter: grayscale(1) brightness(3) contrast(2) drop-shadow(0 0 28px rgba(255,255,255,.22)); animation: symbol-arrive 1.2s cubic-bezier(.2,.8,.2,1) both; }
 .hero-content h1 { margin: 0; font-size: clamp(3.6rem, 12vw, 10.5rem); font-weight: 400; letter-spacing: .18em; line-height: .95; text-indent: .18em; }
 .hero-manifesto { margin: 1.5rem 0 1.3rem; color: #d1d1d1; font: 400 clamp(.65rem, 1.3vw, .9rem) var(--font-mono); letter-spacing: .38em; }
 .hero-rule { display: block; width: 2.8rem; height: 1px; margin: 1.6rem auto; background: #fff; }
@@ -217,4 +217,12 @@ textarea { min-height: 9rem; resize: vertical; }
   .download-row { grid-template-columns: 1fr auto; gap: .8rem 1rem; }
   .download-row__status { grid-column: 1; grid-row: 2; }
   .download-row__link { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.footer-brand { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid #292929; }
+.footer-brand .brand-lockup { width: fit-content; margin: 0; }
+.footer-brand > p { max-width: 28rem; margin: 0; color: #999; }
+.footer-brand .text-link { width: fit-content; }
+@media (min-width: 760px) {
+  .footer-brand { grid-template-columns: 1fr 1.3fr auto; align-items: center; }
 }
