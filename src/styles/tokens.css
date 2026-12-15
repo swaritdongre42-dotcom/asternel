@@ -1,20 +1,19 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f5f5f5;
-  --ink: #080808;
-  --muted: #555555;
-  --line: #d4d4d4;
-
-  --accent: #080808;
-  --accent-ink: #ffffff;
-  --focus: #080808;
-  --danger: #333333;
-
-  --dev-fg: #333333;
-  --dev-bg: #e5e5e5;
+  --bg: #050505;
+  --surface: #101010;
+  --surface-raised: #171717;
+  --ink: #f5f5f5;
+  --muted: #a1a1a1;
+  --line: #303030;
+  --accent: #ffffff;
+  --accent-ink: #050505;
+  --focus: #ffffff;
+  --danger: #d4d4d4;
+  --dev-fg: #e5e5e5;
+  --dev-bg: #242424;
 
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
   --s1: .25rem;
   --s2: .5rem;
@@ -24,33 +23,14 @@
   --s6: 2.5rem;
   --s7: 4rem;
 
-  --t-sm: .875rem;
+  --t-sm: .78rem;
   --t-md: 1rem;
   --t-lg: 1.25rem;
-  --t-xl: clamp(1.5rem, 3vw, 2rem);
-  --t-xxl: clamp(2rem, 5vw, 3.1rem);
+  --t-xl: clamp(1.7rem, 3.2vw, 2.6rem);
+  --t-xxl: clamp(2.7rem, 7vw, 6.6rem);
 
-  --radius: 3px;
+  --radius: 2px;
   --measure: 68ch;
-  --maxw: 1160px;
-
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --bg: #080808;
-  --surface: #171717;
-  --ink: #f5f5f5;
-  --muted: #a3a3a3;
-  --line: #383838;
-
-  --accent: #ffffff;
-  --accent-ink: #080808;
-  --focus: #ffffff;
-  --danger: #d4d4d4;
-
-  --dev-fg: #e5e5e5;
-  --dev-bg: #262626;
-
+  --maxw: 1320px;
   color-scheme: dark;
 }

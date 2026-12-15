@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import SiteLayout from '../layouts/SiteLayout.jsx';
 import HomePage from '../pages/home/HomePage.jsx';
 
+const DownloadsPage = lazy(() => import('../pages/downloads/DownloadsPage.jsx'));
 const DirectoryPage = lazy(() => import('../pages/directory/DirectoryPage.jsx'));
 const ProjectPage = lazy(() => import('../pages/project/ProjectPage.jsx'));
 const InfoPage = lazy(() => import('../pages/info/InfoPage.jsx'));
@@ -21,6 +22,7 @@ export default function App() {
     <Routes>
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="downloads" element={<DownloadsPage />} />
         {DIRECTORIES.map((c) => (
           <Route key={c} path={c}>
             <Route index element={<DirectoryPage category={c} />} />
