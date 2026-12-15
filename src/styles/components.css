@@ -243,3 +243,9 @@ a.social-icon-link:hover { color: #000; background: #fff; border-color: #fff; tr
 .social-status { justify-self: end; font-size: .9rem; }
 @media (max-width: 420px) { .social-item { grid-template-columns: 2.5rem 1fr auto; } .social-status { grid-column: auto; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .scroll-thread__marker { filter: none; } }
+
+/* Icon-only social rail */
+.social-list { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; border-top: 0; }
+.social-item { min-height: 0; display: block; border: 0; }
+.social-icon-link { width: clamp(3rem, 5vw, 4rem); height: clamp(3rem, 5vw, 4rem); }
+.social-icon-link .icon { width: 1.35rem; height: 1.35rem; }
