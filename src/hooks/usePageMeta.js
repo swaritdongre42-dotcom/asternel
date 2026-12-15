@@ -18,7 +18,10 @@ export default function usePageMeta({ title, description = '', path = null, noIn
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', site.name);
-    setMeta('name', 'twitter:card', 'summary');
+    setMeta('property', 'og:image', 'https://asternel.vercel.app/og-image.png');
+    setMeta('property', 'og:image:alt', 'Asternel logo and wordmark on a black background');
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:image', 'https://asternel.vercel.app/og-image.png');
     const base = /^https?:\/\//.test(site.domain)
       ? site.domain.replace(/\/$/, '')
       : site.domain && !site.domain.includes('[ASTERNEL_DOMAIN]')
