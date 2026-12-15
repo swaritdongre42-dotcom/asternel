@@ -82,8 +82,7 @@ export default function HomePage() {
                     <Icon name={social.icon} />
                   </span>
                 )}
-                <span className="social-name">{social.name}</span>
-                {social.url && <span className="social-status" aria-hidden="true">↗</span>}
+
               </div>
             ))}
           </div>
