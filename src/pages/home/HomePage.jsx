@@ -4,11 +4,11 @@ import usePageMeta from '../../hooks/usePageMeta.js';
 import Icon from '../../components/Icon.jsx';
 
 const SOCIALS = [
-  { name: 'Instagram', handle: 'INSTAGRAM', short: 'IG' },
-  { name: 'Discord', handle: 'DISCORD', short: 'DC' },
-  { name: 'Threads', handle: 'THREADS', short: 'TH' },
-  { name: 'X', handle: 'X', short: 'X' },
-  { name: 'YouTube', handle: 'YOUTUBE', short: 'YT' }
+  { name: 'Instagram', handle: '@asternel.corp', short: 'IG', url: 'https://www.instagram.com/asternel.corp/' },
+  { name: 'Discord', handle: 'JOIN THE COMMUNITY', short: 'DC', url: 'https://discord.gg/9AWuC7ebeH' },
+  { name: 'Threads', handle: 'PROFILE LINK COMING SOON', short: 'TH' },
+  { name: 'X', handle: 'PROFILE LINK COMING SOON', short: 'X' },
+  { name: 'YouTube', handle: 'PROFILE LINK COMING SOON', short: 'YT' }
 ];
 
 export default function HomePage() {
@@ -75,7 +75,11 @@ export default function HomePage() {
               <div className="social-item" key={social.name}>
                 <span className="social-monogram">{social.short}</span>
                 <span className="social-name">{social.name}</span>
-                <span className="social-status">PROFILE LINK COMING SOON</span>
+                {social.url ? (
+                  <a className="social-status social-status--link" href={social.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit Asternel on ' + social.name}>{social.handle} ↗</a>
+                ) : (
+                  <span className="social-status">{social.handle}</span>
+                )}
               </div>
             ))}
           </div>
