@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 
-const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SUPPORT_CATEGORIES = new Set([
   'Account help', 'App support', 'Game support', 'Tool support',
   'OS support', 'Bug report', 'Something else',
@@ -63,7 +63,7 @@ export default async function handler(req, res) {
   const message = text(body.message, 4000);
   const subject = text(body.subject, 120);
 
-  if (!EMAIL_RE.test(email) || /[\\r\\n]/.test(email)) {
+  if (!EMAIL_RE.test(email) || /[\r\n]/.test(email)) {
     return sendJson(res, 400, { error: 'Enter a valid email address.' });
   }
   if (message.length < 20) return sendJson(res, 400, { error: 'Message must be at least 20 characters.' });
@@ -76,19 +76,19 @@ export default async function handler(req, res) {
     if (!SUPPORT_CATEGORIES.has(category) || subject.length < 3) {
       return sendJson(res, 400, { error: 'Check the support category and subject.' });
     }
-    mailSubject = '[Asternel Support] ' + subject.replace(/[\\r\\n]/g, ' ');
-    details = 'Category: ' + category + '\\nSubject: ' + subject + '\\n\\n' + message;
+    mailSubject = '[Asternel Support] ' + subject.replace(/[\r\n]/g, ' ');
+    details = 'Category: ' + category + '\nSubject: ' + subject + '\n\n' + message;
   } else if (kind === 'careers') {
     const area = text(body.area, 30);
     const portfolio = text(body.portfolio, 500);
     if (!name || !CAREER_AREAS.has(area)) {
       return sendJson(res, 400, { error: 'Enter your name and choose an area of interest.' });
     }
-    if (portfolio && !/^https:\\/\\//i.test(portfolio)) {
+    if (portfolio && !/^https:\/\//i.test(portfolio)) {
       return sendJson(res, 400, { error: 'Portfolio links must start with https://.' });
     }
     mailSubject = '[Asternel Careers] Expression of interest - ' + area;
-    details = 'Name: ' + name + '\\nArea: ' + area + '\\nPortfolio: ' + (portfolio || 'Not provided') + '\\n\\n' + message;
+    details = 'Name: ' + name + '\nArea: ' + area + '\nPortfolio: ' + (portfolio || 'Not provided') + '\n\n' + message;
   } else {
     return sendJson(res, 400, { error: 'Unknown form type.' });
   }
@@ -107,7 +107,7 @@ export default async function handler(req, res) {
       to: user,
       replyTo: email,
       subject: mailSubject,
-      text: details + '\\n\\nReply to: ' + email,
+      text: details + '\n\nReply to: ' + email,
     });
     return sendJson(res, 200, { ok: true });
   } catch (error) {
