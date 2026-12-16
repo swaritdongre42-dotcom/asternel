@@ -71,19 +71,19 @@
         {
           "heading": "Information you send us",
           "body": [
-            "If support submissions are connected, the category, email, subject and message you enter are sent to Asternel so it can respond. Until then nothing is sent."
+            "If you submit a support request or careers expression of interest, the information you enter (including your email address and message) is sent to Asternel's contact mailbox so it can respond. Email is processed by Google Gmail. Do not submit passwords, payment details, government identifiers or other sensitive information through these forms."
           ]
         },
         {
           "heading": "Access, export and deletion",
           "body": [
-            "Request access, export or deletion of personal data at [PRIVACY_EMAIL]. Detailed request procedures will be published before accounts launch."
+            "Request access, export or deletion of personal data at asternelcorporation@gmail.com. Detailed request procedures will be published before accounts launch."
           ]
         },
         {
           "heading": "Retention",
           "body": [
-            "Retention periods will be defined and published before personal data is collected through accounts or support systems."
+            "Messages are retained in the Asternel contact mailbox for as long as needed to respond, maintain relevant records and handle follow-up. They may be deleted when no longer needed, subject to applicable legal requirements."
           ]
         },
         {
@@ -191,7 +191,7 @@
         {
           "heading": "Reporting infringement",
           "body": [
-            "Send notices to [LEGAL_EMAIL] identifying the work, where the material is, your contact details and a statement made in good faith. A formal notice procedure will follow legal review."
+            "Send notices to asternelcorporation@gmail.com identifying the work, where the material is, your contact details and a statement made in good faith. A formal notice procedure will follow legal review."
           ]
         }
       ]
@@ -249,7 +249,7 @@
         {
           "heading": "Reporting",
           "body": [
-            "Report suspected vulnerabilities to [SECURITY_EMAIL]. Include the affected page or product, steps to reproduce, and the impact.",
+            "Report suspected vulnerabilities to asternelcorporation@gmail.com. Include the affected page or product, steps to reproduce, and the impact.",
             "Do not access other people's data, disrupt services, or disclose publicly before Asternel has had reasonable time to respond."
           ]
         },
