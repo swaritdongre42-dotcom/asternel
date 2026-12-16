@@ -8,7 +8,7 @@ const SOCIALS = [
   { name: 'Discord', icon: 'discord', url: 'https://discord.gg/9AWuC7ebeH' },
   { name: 'Threads', icon: 'threads' },
   { name: 'X', icon: 'x' },
-  { name: 'YouTube', icon: 'youtube' }
+  { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@ASTERNEL-Official' }
 ];
 
 export default function HomePage() {
@@ -82,10 +82,10 @@ export default function HomePage() {
                     <Icon name={social.icon} />
                   </span>
                 )}
-
               </div>
             ))}
           </div>
+          <p className="social-contact">Business and general enquiries: <a href="mailto:asternelcorporation@gmail.com">asternelcorporation@gmail.com</a></p>
         </div>
       </section>
 
