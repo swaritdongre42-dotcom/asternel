@@ -9,7 +9,7 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Contact from '../../components/Contact.jsx';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const EMPTY = { category: '', email: '', subject: '', message: '' };
+const EMPTY = { category: '', email: '', subject: '', message: '', website: '' };
 
 function validate(v) {
   const e = {};
@@ -49,7 +49,7 @@ export default function SupportPage() {
     const first = Object.keys(found)[0];
     if (first) { form.current.elements[first]?.focus(); return; }
     setState('sending');
-    const r = await submitSupportRequest({ category: v.category, email: v.email.trim(), subject: v.subject.trim(), message: v.message.trim() });
+    const r = await submitSupportRequest({ category: v.category, email: v.email.trim(), subject: v.subject.trim(), message: v.message.trim(), website: v.website });
     setState(r.ok ? 'sent' : r.reason === 'not-connected' ? 'not-connected' : 'failed');
     if (r.ok) setV(EMPTY);
   }
@@ -85,6 +85,10 @@ export default function SupportPage() {
             <Field id="message" label="Message" error={err.message}>
               <textarea id="message" name="message" maxLength={4000} value={v.message} onChange={on('message')} {...a11y('message')} />
             </Field>
+            <div className="field" aria-hidden="true" style={{ position: 'absolute', left: '-10000px' }}>
+              <label htmlFor="support-website">Leave this field empty</label>
+              <input id="support-website" tabIndex="-1" autoComplete="off" value={v.website} onChange={on('website')} />
+            </div>
             <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending...' : 'Send request'}</button>
           </form>
           <div role="status" className="form-status">
