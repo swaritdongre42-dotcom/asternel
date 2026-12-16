@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY = { name: '', email: '', area: '', portfolio: '', message: '', website: '' };
 
 export default function CareersForm() {
@@ -19,7 +19,7 @@ export default function CareersForm() {
     if (values.name.trim().length < 2) next.name = 'Enter your name.';
     if (!EMAIL.test(values.email.trim())) next.email = 'Enter a valid email address.';
     if (!values.area) next.area = 'Choose an area of interest.';
-    if (values.portfolio && !/^https:\\/\\//i.test(values.portfolio.trim())) next.portfolio = 'Use a full https:// link.';
+    if (values.portfolio && !/^https:\/\//i.test(values.portfolio.trim())) next.portfolio = 'Use a full https:// link.';
     if (values.message.trim().length < 20 || values.message.length > 4000) next.message = 'Write between 20 and 4000 characters.';
     setErrors(next);
     if (Object.keys(next).length) return;
