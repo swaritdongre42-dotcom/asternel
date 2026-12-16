@@ -16,6 +16,9 @@ function text(value, max) {
 
 function rateLimited(ip) {
   const now = Date.now();
+  for (const [key, entry] of windows) {
+    if (now - entry.start >= WINDOW_MS) windows.delete(key);
+  }
   const current = windows.get(ip);
   if (!current || now - current.start >= WINDOW_MS) {
     windows.set(ip, { start: now, count: 1 });
@@ -45,6 +48,9 @@ export default async function handler(req, res) {
   } catch {
     return sendJson(res, 403, { error: 'Request origin not allowed.' });
   }
+
+  const contentLength = Number(req.headers['content-length'] || 0);
+  if (contentLength > 12000) return sendJson(res, 413, { error: 'Request is too large.' });
 
   if (!req.headers['content-type']?.includes('application/json')) {
     return sendJson(res, 415, { error: 'JSON is required.' });
