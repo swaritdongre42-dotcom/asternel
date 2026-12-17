@@ -1,0 +1,161 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const site = readJson("../src/config/site.json");
+const pages = readJson("../src/data/pages.json");
+const legal = readJson("../src/data/legal.json");
+const releases = readJson("../src/data/releases.json");
+const directories = {
+  apps: readJson("../src/data/apps.json"),
+  games: readJson("../src/data/games.json"),
+  tools: readJson("../src/data/tools.json")
+};
+
+const base = site.domain.startsWith("http://") || site.domain.startsWith("https://")
+  ? site.domain.replace(/\/$/, "")
+  : "https://" + site.domain.replace(/\/$/, "");
+const root = fileURLToPath(new URL("../", import.meta.url));
+const dist = join(root, "dist");
+const template = readFileSync(join(dist, "index.html"), "utf8");
+const defaultImage = "/og-image.png";
+const defaultImageAlt = "Asternel logo and wordmark on a black background";
+const routes = new Map();
+
+function addRoute(path, title, description, image = defaultImage, imageAlt = defaultImageAlt, schema = null) {
+  routes.set(path, { title, description, image, imageAlt, schema });
+}
+
+addRoute("/", null, site.description);
+
+for (const category of Object.keys(directories)) {
+  const directory = directories[category];
+  addRoute("/" + category, directory.title, directory.description);
+  for (const item of directory.items) {
+    const latest = releases
+      .filter((release) => release.project === item.slug)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    const title = item.seoTitle || item.name;
+    const description = item.seoDescription || item.summary;
+    let schema = null;
+
+    if (category === "tools" && item.slug === "asternel-code" && latest) {
+      const downloadUrls = (latest.downloads || [])
+        .filter((download) => /^https:\/\//i.test(download.url))
+        .map((download) => download.url);
+      const screenshotUrls = (item.media?.screenshots || [])
+        .map((shot) => base + item.media.dir + shot.file);
+      schema = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": base + "/tools/asternel-code#software",
+        "name": item.name,
+        "url": base + "/tools/asternel-code",
+        "description": description,
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows",
+        "softwareVersion": latest.version,
+        "image": [base + (item.shareImage || defaultImage), ...screenshotUrls],
+        "downloadUrl": downloadUrls,
+        "publisher": { "@id": base + "/#organization" }
+      };
+    }
+
+    addRoute(
+      "/" + category + "/" + item.slug,
+      title,
+      description,
+      item.shareImage || defaultImage,
+      item.shareImageAlt || defaultImageAlt,
+      schema
+    );
+  }
+}
+
+for (const [key, page] of Object.entries(pages)) {
+  if (page && page.title && page.description) addRoute("/" + key, page.title, page.description);
+}
+
+addRoute("/downloads", "Downloads", "Find official Asternel downloads. Available products are listed with their published versions and installer links.");
+addRoute("/support", "Support", "Get help with Asternel apps, games, tools and operating-system projects. Browse support information or send a request.");
+addRoute("/updates", "Updates", "Read official Asternel product announcements, release notes and development updates.");
+addRoute("/legal", "Legal Center", "Read Asternel's terms, privacy information, cookie policy and other published legal documents.");
+addRoute("/legal/cookie-preferences", "Cookie Preferences", "Review and change optional browser storage preferences for the Asternel website.");
+
+for (const document of legal.documents) {
+  addRoute("/legal/" + document.slug, document.title, document.summary);
+}
+
+function escapeAttribute(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
+function upsertMeta(html, attribute, name, value) {
+  const tag = '<meta ' + attribute + '="' + name + '" content="' + escapeAttribute(value) + '" />';
+  const pattern = new RegExp("<meta\\s+" + attribute + "=\"" + name + "\"[^>]*>", "i");
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace(/<\/head>/i, tag + "\n</head>");
+}
+
+function upsertCanonical(html, url) {
+  const tag = '<link rel="canonical" href="' + escapeAttribute(url) + '" />';
+  return /<link\s+rel="canonical"[^>]*>/i.test(html)
+    ? html.replace(/<link\s+rel="canonical"[^>]*>/i, tag)
+    : html.replace(/<\/head>/i, tag + "\n</head>");
+}
+
+for (const [path, metadata] of routes) {
+  let html = template;
+  const title = metadata.title
+    ? metadata.title + " | " + site.name
+    : site.name + ": " + site.tagline;
+  const imageUrl = /^https?:\/\//i.test(metadata.image)
+    ? metadata.image
+    : base + (metadata.image.startsWith("/") ? "" : "/") + metadata.image;
+  const imageType = imageUrl.toLowerCase().endsWith(".jpg") || imageUrl.toLowerCase().endsWith(".jpeg")
+    ? "image/jpeg"
+    : imageUrl.toLowerCase().endsWith(".webp")
+      ? "image/webp"
+      : imageUrl.toLowerCase().endsWith(".svg")
+        ? "image/svg+xml"
+        : "image/png";
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeAttribute(title) + "</title>");
+  html = upsertMeta(html, "name", "description", metadata.description);
+  html = upsertMeta(html, "property", "og:title", title);
+  html = upsertMeta(html, "property", "og:description", metadata.description);
+  html = upsertMeta(html, "property", "og:type", "website");
+  html = upsertMeta(html, "property", "og:site_name", site.name);
+  html = upsertMeta(html, "property", "og:url", base + path);
+  html = upsertMeta(html, "property", "og:image", imageUrl);
+  html = upsertMeta(html, "property", "og:image:alt", metadata.imageAlt);
+  html = upsertMeta(html, "property", "og:image:type", imageType);
+  html = upsertMeta(html, "property", "og:image:width", "1200");
+  html = upsertMeta(html, "property", "og:image:height", "630");
+  html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
+  html = upsertMeta(html, "name", "twitter:image", imageUrl);
+  html = upsertMeta(html, "name", "twitter:image:alt", metadata.imageAlt);
+  html = upsertCanonical(html, base + path);
+
+  if (metadata.schema) {
+    const schema = JSON.stringify(metadata.schema).replace(/</g, "\\u003c");
+    html = html.replace(/<\/head>/i, '<script type="application/ld+json">' + schema + "</script>\n</head>");
+  }
+
+  const target = path === "/"
+    ? join(dist, "index.html")
+    : join(dist, path.slice(1), "index.html");
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, html, "utf8");
+}
+
+const expectedProductRoute = join(dist, "tools", "asternel-code", "index.html");
+const productHtml = readFileSync(expectedProductRoute, "utf8");
+if (!productHtml.includes("Asternel Code 2.1.0") || !productHtml.includes("SoftwareApplication") || !productHtml.includes("/og-asternel-code.jpg")) {
+  throw new Error("Asternel Code route metadata was not generated correctly.");
+}
+
+console.log("[seo] Generated static metadata for " + routes.size + " routes.");
