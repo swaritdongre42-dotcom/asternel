@@ -29,6 +29,8 @@ jobs:
           cache: npm
       - name: Regenerate lockfile without running install scripts
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
       - name: Install locked dependencies
         run: npm ci
       - name: Build website
@@ -54,10 +56,12 @@ jobs:
           cache: npm
       - name: Regenerate lockfile without running install scripts
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
       - name: Install locked dependencies
         run: npm ci
       - name: Check for high-severity dependency vulnerabilities
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=low
 
   commit-lockfile:
     name: Commit validated lockfile
@@ -79,6 +83,8 @@ jobs:
           node-version: 22
       - name: Regenerate lockfile without running install scripts
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
       - name: Commit lockfile if it changed
         run: |
           git config user.name "github-actions[bot]"
