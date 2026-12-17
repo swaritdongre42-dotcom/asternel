@@ -6,32 +6,39 @@
     {
       "slug": "asternel-code",
       "name": "Asternel Code",
-      "tagline": "Asternel's desktop code editor.",
-      "type": "Desktop code editor",
-      "status": "preparing",
-      "summary": "Asternel Code is Asternel's desktop code editor and IDE.",
+      "tagline": "A Windows x64 desktop code editor for multi-language development.",
+      "type": "Windows desktop code editor",
+      "status": "available",
+      "summary": "Asternel Code is a Windows x64 desktop code editor for multi-language development. Version 2.1.0 includes C# support for Unity scripts, syntax highlighting, an integrated terminal and Git tools.",
       "platforms": [
-        "Windows (first public release)"
+        "Windows x64"
       ],
-      "release": null,
-      "downloadsNote": "Release in preparation. The Windows installer has not been published, and no version or release date has been announced. The download link will appear here when it is available.",
+      "release": "Stable version 2.1.0 published 24 November 2026.",
+      "downloadsNote": "Windows x64 installers are available for the current stable release.",
       "sections": [
         {
-          "heading": "Features",
+          "heading": "What Asternel Code does",
           "body": [
-            "Lightweight desktop code editor, Multi-language support Syntax highlighting, C# and Unity script editing C and C++ support Python and Java support JavaScript and TypeScript support"
+            "Asternel Code is a desktop code editor for opening and working with project files on Windows. Its interface brings code editing, workspace navigation and development tools into one application.",
+            "Version 2.1.0 is the current stable release. It is distributed as Windows x64 EXE and MSI installers."
           ]
         },
         {
-          "heading": "Editor and workspace",
+          "heading": "Language support",
+          "body": [
+            "The editor provides syntax highlighting across JavaScript, TypeScript, HTML, CSS, JSON, Python, C, C++, Java and Rust. Version 2.1.0 also includes improved C# support for editing Unity scripts."
+          ]
+        },
+        {
+          "heading": "Workspace and navigation",
           "items": [
             {
               "name": "Code editing",
-              "note": "CodeMirror-based editor with syntax highlighting for supported languages, including JavaScript, HTML, CSS, JSON, Python, C++, Java and Rust."
+              "note": "A CodeMirror-based editor with syntax highlighting for supported languages."
             },
             {
               "name": "Workspace Explorer",
-              "note": "Browse and work with project files."
+              "note": "Browse and work with files in a project folder."
             },
             {
               "name": "Workspace Search",
@@ -48,11 +55,11 @@
           "items": [
             {
               "name": "Integrated Terminal",
-              "note": "Run commands from within the development environment."
+              "note": "Run commands from within the editor."
             },
             {
               "name": "Git Tools",
-              "note": "Access Git-related workspace functionality."
+              "note": "Access Git-related functions for the current workspace."
             },
             {
               "name": "Build and Run",
@@ -64,12 +71,12 @@
             },
             {
               "name": "Code Library",
-              "note": "Reusable code snippets and starter templates."
+              "note": "Use reusable code snippets and starter templates."
             }
           ]
         },
         {
-          "heading": "Personalization",
+          "heading": "Appearance and customization",
           "items": [
             {
               "name": "Appearance Studio",
@@ -77,7 +84,7 @@
             },
             {
               "name": "Theme Color Lab",
-              "note": "Customize the interface's color palette."
+              "note": "Customize the interface color palette."
             },
             {
               "name": "Wallpaper Customization",
@@ -86,12 +93,28 @@
           ]
         },
         {
+          "heading": "C# and Unity scripting",
+          "body": [
+            "Asternel Code 2.1.0 includes C# support intended for Unity script editing. This describes editor and syntax support; it does not claim the full debugging or Unity project integration offered by dedicated Unity IDEs."
+          ]
+        },
+        {
           "heading": "Windows release",
           "items": [
             {
-              "name": "Windows installer",
-              "status": "Available",
-              "note": "The Windows installer is published supported versions are not clarified."
+              "name": "Stable release",
+              "status": "available",
+              "note": "Version 2.1.0, published 24 November 2026."
+            },
+            {
+              "name": "EXE installer",
+              "status": "available",
+              "note": "Windows x64 setup executable."
+            },
+            {
+              "name": "MSI installer",
+              "status": "available",
+              "note": "Windows x64 MSI package."
             }
           ]
         },
@@ -110,6 +133,17 @@
               "to": "/support?type=Tool%20support"
             }
           ]
+        },
+        {
+          "heading": "Asternel Code questions",
+          "body": [
+            "Is Asternel Code available for Windows? Yes. Version 2.1.0 is the stable Windows x64 release, with EXE and MSI installers.",
+            "Does Asternel Code support C# and Unity? Version 2.1.0 includes C# syntax support intended for editing Unity scripts. This is editor support, not a claim of full Unity debugging or project integration.",
+            "Which programming languages are supported? The editor provides syntax highlighting for JavaScript, TypeScript, HTML, CSS, JSON, Python, C, C++, Java and Rust, with improved C# support in version 2.1.0.",
+            "Does Asternel Code include Git tools and a terminal? Yes. The published feature set includes Git tools and an integrated terminal.",
+            "Is Asternel Code available for macOS or Linux? The current published release is for Windows x64. Other operating systems have not been announced.",
+            "What is the current version? Asternel Code 2.1.0 is the stable release published on 24 November 2026."
+          ]
         }
       ],
       "related": [
@@ -124,57 +158,31 @@
         "screenshots": [
           {
             "file": "editor.png",
-            "caption": "The Asternel Code editor",
-            "alt": "Screenshot of The Asternel Code editor",
+            "caption": "Asternel Code editor workspace",
+            "alt": "Asternel Code desktop editor showing a code workspace and file explorer.",
             "featured": true
-          },
-          {
-            "file": "explorer.png",
-            "caption": "Workspace Explorer",
-            "alt": "Screenshot of Asternel Code Workspace Explorer"
           },
           {
             "file": "terminal.png",
             "caption": "Integrated Terminal",
-            "alt": "Screenshot of Asternel Code Integrated Terminal"
-          },
-          {
-            "file": "search.png",
-            "caption": "Workspace Search",
-            "alt": "Screenshot of Asternel Code Workspace Search"
-          },
-          {
-            "file": "git.png",
-            "caption": "Git Tools",
-            "alt": "Screenshot of Asternel Code Git Tools"
+            "alt": "Asternel Code integrated terminal displayed alongside the editor."
           },
           {
             "file": "project-intelligence.png",
             "caption": "Project Intelligence",
-            "alt": "Screenshot of Asternel Code Project Intelligence"
-          },
-          {
-            "file": "code-library.png",
-            "caption": "Code Library",
-            "alt": "Screenshot of Asternel Code Code Library"
+            "alt": "Asternel Code Project Intelligence workspace view."
           },
           {
             "file": "appearance-studio.png",
             "caption": "Appearance Studio",
-            "alt": "Screenshot of Asternel Code Appearance Studio"
-          },
-          {
-            "file": "theme-color-lab.png",
-            "caption": "Theme Color Lab",
-            "alt": "Screenshot of Asternel Code Theme Color Lab"
-          },
-          {
-            "file": "wallpaper.png",
-            "caption": "Wallpaper Customization",
-            "alt": "Screenshot of Asternel Code Wallpaper Customization"
+            "alt": "Asternel Code Appearance Studio interface for editor customization."
           }
         ]
-      }
+      },
+      "seoTitle": "Asternel Code 2.1.0 — Windows desktop code editor",
+      "seoDescription": "Download Asternel Code 2.1.0 for Windows x64. Explore multi-language syntax highlighting, C# and Unity script support, an integrated terminal and Git tools.",
+      "shareImage": "/screenshots/asternel-code/editor.png",
+      "shareImageAlt": "Asternel Code desktop editor screenshot showing the editor workspace and project explorer."
     },
     {
       "slug": "let-it",

@@ -18,7 +18,7 @@ export default function ProjectPage({ category }) {
   const { slug } = useParams();
   const dir = getDirectory(category);
   const p = getProject(category, slug);
-  usePageMeta(p ? { title: p.name, description: p.summary, path: `/${category}/${slug}` } : { title: 'Page not found' });
+  usePageMeta(p ? { title: p.seoTitle || p.name, description: p.seoDescription || p.summary, path: `/${category}/${slug}`, image: p.shareImage || '/og-image.png', imageAlt: p.shareImageAlt || 'Asternel logo and wordmark on a black background' } : { title: 'Page not found' });
   const media = useProjectMedia(p?.media);
   if (!p) return <NotFoundPage />;
 
