@@ -12,7 +12,7 @@ const isExternal = (u) => /^https?:/.test(u);
 
 export default function DirectoryPage({ category }) {
   const dir = getDirectory(category);
-  usePageMeta({ title: dir.title, description: dir.description, path: `/${category}` });
+  usePageMeta({ title: dir.seoTitle || dir.title, description: dir.seoDescription || dir.description, path: `/${category}` });
   const [q, setQ] = useState('');
   const [stage, setStage] = useState('all');
   const list = useMemo(() => {
