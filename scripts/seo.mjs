@@ -33,18 +33,11 @@ const imageEntries = tools.items
   .filter((item) => item.media?.screenshots?.length)
   .map((item) => ({
     path: `/tools/${item.slug}`,
-    images: [
-      ...(item.shareImage ? [{
-        url: base + item.shareImage,
-        title: item.name + " promotional preview",
-        caption: item.shareImageAlt || item.name
-      }] : []),
-      ...item.media.screenshots.map((shot) => ({
-        url: base + item.media.dir + shot.file,
-        title: shot.caption || item.name,
-        caption: shot.alt || shot.caption || item.name
-      }))
-    ]
+    images: item.media.screenshots.map((shot) => ({
+      url: base + item.media.dir + shot.file,
+      title: shot.caption || item.name,
+      caption: shot.alt || shot.caption || item.name
+    }))
   }));
 const imagesByPath = new Map(imageEntries.map((entry) => [entry.path, entry.images]));
 
