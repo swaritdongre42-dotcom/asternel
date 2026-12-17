@@ -6,8 +6,9 @@
     "projects": [
       "asternel-code"
     ],
-    "title": "Asternel Code 2.1.0 is Released",
-    "body": "Download the latest release from the Download button. Other releases ae on github..."
+    "title": "Asternel Code 2.1.0 is available for Windows",
+    "body": "Asternel Code 2.1.0 is the stable Windows x64 release. It includes expanded language support, improved C# syntax support for Unity script editing, enhanced syntax highlighting and a cleaner interface. The official product page lists the EXE and MSI installers, screenshots and release notes.",
+    "link": "/tools/asternel-code"
   },
   {
     "id": "2026-10-03-website-foundation",
