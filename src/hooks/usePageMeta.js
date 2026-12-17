@@ -7,15 +7,15 @@ const setMeta = (attr, name, content) => {
   el.setAttribute('content', content);
 };
 
-const base = /^https?:\\/\\//.test(site.domain)
-  ? site.domain.replace(/\\/$/, '')
-  : site.domain && !site.domain.includes('[ASTERNEL_DOMAIN]')
-    ? `https://${site.domain.replace(/\\/$/, '')}`
-    : 'https://asternel.vercel.app';
+const domain = site.domain.startsWith('http://') || site.domain.startsWith('https://')
+  ? site.domain
+  : 'https://' + site.domain;
+const base = domain.replace(/\/$/, '');
 
-const absoluteImageUrl = (image) => /^https?:\\/\\//.test(image)
-  ? image
-  : `${base}${image.startsWith('/') ? '' : '/'}${image}`;
+const absoluteImageUrl = (image) => {
+  if (image.startsWith('http://') || image.startsWith('https://')) return image;
+  return base + (image.startsWith('/') ? '' : '/') + image;
+};
 
 export default function usePageMeta({
   title,
@@ -44,8 +44,8 @@ export default function usePageMeta({
     let link = document.head.querySelector('link[rel="canonical"]');
     if (path !== null) {
       if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
-      link.href = `${base}${path}`;
-      setMeta('property', 'og:url', `${base}${path}`);
+      link.href = base + path;
+      setMeta('property', 'og:url', base + path);
     } else {
       link?.remove();
       document.head.querySelector('meta[property="og:url"]')?.remove();
