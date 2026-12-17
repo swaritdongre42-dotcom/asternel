@@ -228,8 +228,12 @@
         "directory-tools",
         "developers",
         "support-tools"
-      ]
+      ],
+      "seoTitle": "Let-It by Asternel — Project File Editing Concept",
+      "seoDescription": "Learn about Let-It, an Asternel development concept focused on project files, site files and development workflows. It is not publicly available yet."
     }
   ],
-  "verb": "View"
+  "verb": "View",
+  "seoTitle": "Asternel Developer Tools — Code Editor and Projects",
+  "seoDescription": "Explore Asternel developer tools, including Asternel Code 2.1.0 for Windows x64 and Let-It, a project and site file editing concept."
 }
