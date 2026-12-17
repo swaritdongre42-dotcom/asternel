@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": "0.1-draft",
-    "effective": "[EFFECTIVE_DATE - set at publication]",
-    "updated": "2026-10-03",
+    "effective": "Draft — not in effect",
+    "updated": "2026-12-17",
     "review": "Initial framework. Not yet reviewed by a lawyer. It must receive professional legal review before production use, and having these pages does not by itself make Asternel legally compliant.",
     "entity": "Legal entity registration details will be published following formal registration.",
-    "entityDetails": "[REGISTERED_ENTITY_DETAILS - TO BE ADDED AFTER REGISTRATION]"
+    "entityDetails": "Not yet provided; any applicable entity details will be published when confirmed."
   },
   "documents": [
     {
@@ -52,7 +52,7 @@
         {
           "heading": "Governing law",
           "body": [
-            "[GOVERNING_LAW_JURISDICTION - to be set with legal counsel after registration]"
+            "Not yet specified. This draft is not in effect and does not establish a governing-law clause."
           ]
         }
       ]
