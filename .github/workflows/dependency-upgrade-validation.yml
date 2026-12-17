@@ -1,0 +1,60 @@
+name: Dependency upgrade validation
+
+on:
+  push:
+    branches:
+      - chore/dependency-security-upgrades
+  pull_request:
+    branches:
+      - main
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-upgrade-validation.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with patched dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile without running install scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build website
+        run: npm run build
+      - name: Upload generated lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: asternel-patched-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
+  dependency-audit:
+    name: Audit patched dependency tree
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile without running install scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check for high-severity dependency vulnerabilities
+        run: npm audit --audit-level=high
