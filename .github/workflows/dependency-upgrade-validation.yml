@@ -1,0 +1,98 @@
+name: Dependency upgrade validation
+
+on:
+  push:
+    branches:
+      - chore/dependency-security-upgrades
+  pull_request:
+    branches:
+      - main
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-upgrade-validation.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with patched dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile without running install scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build website
+        run: npm run build
+      - name: Upload generated lockfile for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: asternel-patched-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
+  dependency-audit:
+    name: Audit patched dependency tree
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile without running install scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check for high-severity dependency vulnerabilities
+        run: npm audit --audit-level=low
+
+  commit-lockfile:
+    name: Commit validated lockfile
+    permissions:
+      contents: write
+    needs:
+      - build
+      - dependency-audit
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out dependency branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Regenerate lockfile without running install scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Apply non-breaking fixes to remaining transitive dependencies
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
+      - name: Commit lockfile if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile is already up to date."
+          else
+            git commit -m "Update lockfile for patched dependencies"
+            git push
+          fi
