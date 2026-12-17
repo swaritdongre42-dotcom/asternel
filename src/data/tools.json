@@ -8,7 +8,7 @@
       "name": "Asternel Code",
       "tagline": "A Windows x64 desktop code editor for multi-language development.",
       "type": "Windows desktop code editor",
-      "status": "preparing",
+      "status": "available",
       "summary": "Asternel Code is a Windows x64 desktop code editor for multi-language development. Version 2.1.0 includes C# support for Unity scripts, syntax highlighting, an integrated terminal and Git tools.",
       "platforms": [
         "Windows x64"
@@ -132,6 +132,17 @@
               "label": "Tool support",
               "to": "/support?type=Tool%20support"
             }
+          ]
+        },
+        {
+          "heading": "Asternel Code questions",
+          "body": [
+            "Is Asternel Code available for Windows? Yes. Version 2.1.0 is the stable Windows x64 release, with EXE and MSI installers.",
+            "Does Asternel Code support C# and Unity? Version 2.1.0 includes C# syntax support intended for editing Unity scripts. This is editor support, not a claim of full Unity debugging or project integration.",
+            "Which programming languages are supported? The editor provides syntax highlighting for JavaScript, TypeScript, HTML, CSS, JSON, Python, C, C++, Java and Rust, with improved C# support in version 2.1.0.",
+            "Does Asternel Code include Git tools and a terminal? Yes. The published feature set includes Git tools and an integrated terminal.",
+            "Is Asternel Code available for macOS or Linux? The current published release is for Windows x64. Other operating systems have not been announced.",
+            "What is the current version? Asternel Code 2.1.0 is the stable release published on 24 November 2026."
           ]
         }
       ],
