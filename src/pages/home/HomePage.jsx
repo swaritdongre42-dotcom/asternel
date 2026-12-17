@@ -6,9 +6,8 @@ import Icon from '../../components/Icon.jsx';
 const SOCIALS = [
   { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/asternel.corp/' },
   { name: 'Discord', icon: 'discord', url: 'https://discord.gg/9AWuC7ebeH' },
-  { name: 'Threads', icon: 'threads' },
-  { name: 'X', icon: 'x' },
-  { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@ASTERNEL-Official' }
+  { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@ASTERNEL-Official' },
+  { name: 'GitHub', icon: 'github', url: 'https://github.com/swaritdongre42-dotcom' }
 ];
 
 export default function HomePage() {
