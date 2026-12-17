@@ -2,7 +2,7 @@
   "name": "Asternel",
   "legalName": "Asternel Corporation",
   "tagline": "Apps, games, tools and an operating system",
-  "description": "Asternel is an independent technology ecosystem in development: apps, games, developer tools and an operating system. Every project shows its real status.",
+  "description": "Asternel is an independent technology company developing apps, games, desktop developer tools and an operating system. Explore current projects, releases and updates.",
   "domain": "asternel.vercel.app",
   "contacts": {
     "support": "asternelcorporation@gmail.com",
@@ -171,7 +171,7 @@
       "key": "tools",
       "label": "Tools",
       "to": "/tools",
-      "blurb": "Developer tools, including Asternel Code, a desktop code editor available for Windows x64, and Let-It, a concept.",
+      "blurb": "Windows desktop code editor Asternel Code, plus Let-It, a development tool concept.",
       "icon": "tools",
       "cta": "Explore Tools"
     },
