@@ -131,7 +131,10 @@ for (const [path, metadata] of routes) {
   html = upsertMeta(html, "property", "og:site_name", site.name);
   html = upsertMeta(html, "property", "og:url", base + path);
   html = upsertMeta(html, "property", "og:image", imageUrl);
+  html = upsertMeta(html, "property", "og:image:secure_url", imageUrl);
   html = upsertMeta(html, "property", "og:image:alt", metadata.imageAlt);
+  html = upsertMeta(html, "name", "twitter:title", title);
+  html = upsertMeta(html, "name", "twitter:description", metadata.description);
   html = upsertMeta(html, "property", "og:image:type", imageType);
   html = upsertMeta(html, "property", "og:image:width", "1200");
   html = upsertMeta(html, "property", "og:image:height", "630");
