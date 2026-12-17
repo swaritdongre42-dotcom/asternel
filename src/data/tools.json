@@ -181,8 +181,8 @@
       },
       "seoTitle": "Asternel Code 2.1.0 — Windows desktop code editor",
       "seoDescription": "Download Asternel Code 2.1.0 for Windows x64. Explore multi-language syntax highlighting, C# and Unity script support, an integrated terminal and Git tools.",
-      "shareImage": "/og-asternel-code.jpg",
-      "shareImageAlt": "Asternel Code 2.1.0 promotional artwork showing a desktop code editor with a project explorer and integrated terminal."
+      "shareImage": "/screenshots/asternel-code/editor.png",
+      "shareImageAlt": "Asternel Code desktop editor screenshot showing the editor workspace and project explorer."
     },
     {
       "slug": "let-it",
