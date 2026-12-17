@@ -13,9 +13,9 @@ const directories = {
   tools: readJson("../src/data/tools.json")
 };
 
-const base = site.domain.startsWith("http://") || site.domain.startsWith("https://")
-  ? site.domain.replace(/\/$/, "")
-  : "https://" + site.domain.replace(/\/$/, "");
+const base = (site.domain.startsWith("http://") || site.domain.startsWith("https://")
+  ? site.domain
+  : "https://" + site.domain).replace(/\/$/, "");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "dist");
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -23,8 +23,8 @@ const defaultImage = "/og-image.png";
 const defaultImageAlt = "Asternel logo and wordmark on a black background";
 const routes = new Map();
 
-function addRoute(path, title, description, image = defaultImage, imageAlt = defaultImageAlt, schema = null) {
-  routes.set(path, { title, description, image, imageAlt, schema });
+function addRoute(path, title, description, image = defaultImage, imageAlt = defaultImageAlt, schema = null, primaryImage = null) {
+  routes.set(path, { title, description, image, imageAlt, schema, primaryImage });
 }
 
 addRoute("/", null, site.description);
@@ -32,22 +32,33 @@ addRoute("/", null, site.description);
 for (const category of Object.keys(directories)) {
   const directory = directories[category];
   addRoute("/" + category, directory.title, directory.description);
+
   for (const item of directory.items) {
     const latest = releases
       .filter((release) => release.project === item.slug)
       .sort((a, b) => b.date.localeCompare(a.date))[0];
+
     const title = item.seoTitle || item.name;
     const description = item.seoDescription || item.summary;
+    const image = item.shareImage || defaultImage;
+    const imageAlt = item.shareImageAlt || defaultImageAlt;
+    const featuredShot = item.media?.screenshots?.find((shot) => shot.featured) || item.media?.screenshots?.[0];
+    const primaryImage = featuredShot
+      ? base + item.media.dir + featuredShot.file
+      : null;
     let schema = null;
 
     if (category === "tools" && item.slug === "asternel-code" && latest) {
       const downloadUrls = (latest.downloads || [])
         .filter((download) => /^https:\/\//i.test(download.url))
         .map((download) => download.url);
-      const screenshotUrls = (item.media?.screenshots || [])
-        .map((shot) => base + item.media.dir + shot.file);
+      const screenshots = (item.media?.screenshots || []).map((shot) => ({
+        "@type": "ImageObject",
+        "contentUrl": base + item.media.dir + shot.file,
+        "caption": shot.caption || item.name
+      }));
+
       schema = {
-        "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "@id": base + "/tools/asternel-code#software",
         "name": item.name,
@@ -56,7 +67,8 @@ for (const category of Object.keys(directories)) {
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows",
         "softwareVersion": latest.version,
-        "image": [base + (item.shareImage || defaultImage), ...screenshotUrls],
+        "image": primaryImage || (base + image),
+        "screenshot": screenshots,
         "downloadUrl": downloadUrls,
         "publisher": { "@id": base + "/#organization" }
       };
@@ -66,15 +78,16 @@ for (const category of Object.keys(directories)) {
       "/" + category + "/" + item.slug,
       title,
       description,
-      item.shareImage || defaultImage,
-      item.shareImageAlt || defaultImageAlt,
-      schema
+      image,
+      imageAlt,
+      schema,
+      primaryImage
     );
   }
 }
 
 for (const [key, page] of Object.entries(pages)) {
-  if (page && page.title && page.description) addRoute("/" + key, page.title, page.description);
+  if (page?.title && page?.description) addRoute("/" + key, page.title, page.description);
 }
 
 addRoute("/downloads", "Downloads", "Find official Asternel downloads. Available products are listed with their published versions and installer links.");
@@ -133,18 +146,33 @@ for (const [path, metadata] of routes) {
   html = upsertMeta(html, "property", "og:image", imageUrl);
   html = upsertMeta(html, "property", "og:image:secure_url", imageUrl);
   html = upsertMeta(html, "property", "og:image:alt", metadata.imageAlt);
+  html = upsertMeta(html, "property", "og:image:type", imageType);
+  html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
   html = upsertMeta(html, "name", "twitter:title", title);
   html = upsertMeta(html, "name", "twitter:description", metadata.description);
-  html = upsertMeta(html, "property", "og:image:type", imageType);
-  html = upsertMeta(html, "property", "og:image:width", "1200");
-  html = upsertMeta(html, "property", "og:image:height", "630");
-  html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
   html = upsertMeta(html, "name", "twitter:image", imageUrl);
   html = upsertMeta(html, "name", "twitter:image:alt", metadata.imageAlt);
   html = upsertCanonical(html, base + path);
 
-  if (metadata.schema) {
-    const schema = JSON.stringify(metadata.schema).replace(/</g, "\\u003c");
+  const graph = [];
+  if (metadata.primaryImage) {
+    graph.push({
+      "@type": "WebPage",
+      "@id": base + path + "#webpage",
+      "url": base + path,
+      "name": title,
+      "description": metadata.description,
+      "primaryImageOfPage": metadata.primaryImage
+    });
+  }
+  if (metadata.schema) graph.push(metadata.schema);
+
+  if (graph.length) {
+    const payload = {
+      "@context": "https://schema.org",
+      "@graph": graph
+    };
+    const schema = JSON.stringify(payload).replace(/</g, "\\u003c");
     html = html.replace(/<\/head>/i, '<script type="application/ld+json">' + schema + "</script>\n</head>");
   }
 
@@ -157,7 +185,12 @@ for (const [path, metadata] of routes) {
 
 const expectedProductRoute = join(dist, "tools", "asternel-code", "index.html");
 const productHtml = readFileSync(expectedProductRoute, "utf8");
-if (!productHtml.includes("Asternel Code 2.1.0") || !productHtml.includes("SoftwareApplication") || !productHtml.includes("/og-asternel-code.jpg")) {
+if (
+  !productHtml.includes("Asternel Code 2.1.0") ||
+  !productHtml.includes("SoftwareApplication") ||
+  !productHtml.includes("/screenshots/asternel-code/editor.png") ||
+  !productHtml.includes("primaryImageOfPage")
+) {
   throw new Error("Asternel Code route metadata was not generated correctly.");
 }
 
