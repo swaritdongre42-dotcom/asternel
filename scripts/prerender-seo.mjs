@@ -31,7 +31,7 @@ addRoute("/", null, site.description);
 
 for (const category of Object.keys(directories)) {
   const directory = directories[category];
-  addRoute("/" + category, directory.title, directory.description);
+  addRoute("/" + category, directory.seoTitle || directory.title, directory.seoDescription || directory.description);
 
   for (const item of directory.items) {
     const latest = releases
@@ -87,7 +87,7 @@ for (const category of Object.keys(directories)) {
 }
 
 for (const [key, page] of Object.entries(pages)) {
-  if (page?.title && page?.description) addRoute("/" + key, page.title, page.description);
+  if (page?.title && page?.description) addRoute("/" + key, page.seoTitle || page.title, page.seoDescription || page.description);
 }
 
 addRoute("/downloads", "Downloads", "Find official Asternel downloads. Available products are listed with their published versions and installer links.");
@@ -123,7 +123,7 @@ function upsertCanonical(html, url) {
 for (const [path, metadata] of routes) {
   let html = template;
   const title = metadata.title
-    ? metadata.title + " | " + site.name
+    ? (metadata.title.toLowerCase().includes(site.name.toLowerCase()) ? metadata.title : metadata.title + " | " + site.name)
     : site.name + ": " + site.tagline;
   const imageUrl = /^https?:\/\//i.test(metadata.image)
     ? metadata.image

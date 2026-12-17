@@ -26,7 +26,7 @@ export default function usePageMeta({
   imageAlt = 'Asternel logo and wordmark on a black background'
 }) {
   useEffect(() => {
-    const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+    const full = title ? (title.toLowerCase().includes(site.name.toLowerCase()) ? title : `${title} | ${site.name}`) : `${site.name}: ${site.tagline}`;
     const imageUrl = absoluteImageUrl(image);
     document.title = full;
     setMeta('name', 'description', description);
@@ -39,6 +39,8 @@ export default function usePageMeta({
     setMeta('property', 'og:image', imageUrl);
     setMeta('property', 'og:image:alt', imageAlt);
     setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', full);
+    setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', imageUrl);
     setMeta('name', 'twitter:image:alt', imageAlt);
     let link = document.head.querySelector('link[rel="canonical"]');

@@ -96,7 +96,9 @@
       "developers",
       "security",
       "support-os"
-    ]
+    ],
+    "seoTitle": "Asternel OS — Independent Operating System Project",
+    "seoDescription": "Follow Asternel OS, an independent operating system project in development. Review its current stage, technical direction and planned documentation."
   },
   "community": {
     "title": "Community",
@@ -144,7 +146,9 @@
     "related": [
       "updates-all",
       "support-general"
-    ]
+    ],
+    "seoTitle": "Asternel Community — Official Updates and Channels",
+    "seoDescription": "Find official Asternel announcements and social channels. Community discussions and contribution information are still being planned."
   },
   "developers": {
     "title": "Developers",
@@ -211,7 +215,9 @@
       "directory-tools",
       "os-page",
       "updates-all"
-    ]
+    ],
+    "seoTitle": "Asternel Developers — Planned Documentation and Tools",
+    "seoDescription": "Explore the planned Asternel developer ecosystem, including documentation, APIs, SDKs and CLI tools. These services are not operational yet."
   },
   "careers": {
     "title": "Careers",
@@ -247,7 +253,9 @@
           "There are no active vacancies. You can send an expression of interest for possible future opportunities using the form below. Submissions are not applications for an open role."
         ]
       }
-    ]
+    ],
+    "seoTitle": "Careers at Asternel — Future Opportunities",
+    "seoDescription": "Learn about future areas of interest at Asternel. There are currently no open positions; the page explains how expressions of interest work."
   },
   "about": {
     "title": "About Asternel",
@@ -264,24 +272,39 @@
         "heading": "Areas of development",
         "items": [
           {
-            "name": "Apps",
-            "note": "GC and KIKI."
+            "name": "GC",
+            "status": "in-development",
+            "note": "Social and messaging platform project; no public release yet."
           },
           {
-            "name": "Games",
-            "note": "Night Log."
+            "name": "KIKI",
+            "status": "concept",
+            "note": "AI assistant concept; no public service exists."
           },
           {
-            "name": "Tools",
-            "note": "Asternel Code and Let-It, with more developer tools to follow."
+            "name": "Night Log",
+            "status": "in-development",
+            "note": "Open-world horror investigation game; no release date or platform announced."
           },
           {
-            "name": "Operating system",
-            "note": "Asternel OS."
+            "name": "Asternel Code",
+            "status": "available",
+            "note": "Windows x64 desktop code editor, stable version 2.1.0."
+          },
+          {
+            "name": "Let-It",
+            "status": "concept",
+            "note": "Development concept focused on project and site files."
+          },
+          {
+            "name": "Asternel OS",
+            "status": "in-development",
+            "note": "Independent operating system project; no public release yet."
           },
           {
             "name": "Community and developer ecosystem",
-            "note": "Planned."
+            "status": "planned",
+            "note": "Discussion spaces and developer services are planned."
           }
         ],
         "links": [
@@ -316,7 +339,9 @@
           "No team, office, funding or customer information is published at this time."
         ]
       }
-    ]
+    ],
+    "seoTitle": "About Asternel — Independent Technology Company",
+    "seoDescription": "Learn about Asternel's technology direction and current projects: GC, KIKI, Night Log, Asternel Code, Let-It and Asternel OS."
   },
   "security": {
     "title": "Security Center",
@@ -394,7 +419,9 @@
           "Asternel holds no ISO or SOC certifications, has published no penetration-test or audit results, and runs no bug bounty program. Any such claim will be added only when it is true and verifiable."
         ]
       }
-    ]
+    ],
+    "seoTitle": "Asternel Security Center — Security Information and Reporting",
+    "seoDescription": "Read Asternel's current website security information, vulnerability reporting process and verified security disclosures. No unsupported certifications are claimed."
   },
   "account": {
     "title": "Account",
@@ -451,6 +478,8 @@
           }
         ]
       }
-    ]
+    ],
+    "seoTitle": "Asternel Account — Planned Ecosystem Account",
+    "seoDescription": "See what is planned for Asternel Account, including profile, security, sessions and product access. Registration is not available yet."
   }
 }

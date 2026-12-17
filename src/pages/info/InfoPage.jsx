@@ -8,7 +8,7 @@ import CareersForm from '../../components/CareersForm.jsx';
 export default function InfoPage({ pageKey }) {
   const p = getPage(pageKey);
   const related = getRelated(p.related);
-  usePageMeta({ title: p.title, description: p.description, path: `/${pageKey}` });
+  usePageMeta({ title: p.seoTitle || p.title, description: p.seoDescription || p.description, path: `/${pageKey}` });
   return (
     <>
       <PageHeader title={p.title} intro={p.intro} status={p.status} mark={p.registry ? { slug: pageKey, name: p.registry.name } : undefined} />

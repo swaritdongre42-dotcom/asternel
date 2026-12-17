@@ -51,7 +51,9 @@
         "directory-apps",
         "community",
         "support-apps"
-      ]
+      ],
+      "seoTitle": "GC by Asternel — Social and Messaging Project",
+      "seoDescription": "Explore GC, a social and messaging platform being developed by Asternel. Learn about its product direction and current status. No public release yet."
     },
     {
       "slug": "kiki",
@@ -74,8 +76,12 @@
         "updates-apps",
         "directory-apps",
         "support-apps"
-      ]
+      ],
+      "seoTitle": "KIKI by Asternel — AI Assistant Project Concept",
+      "seoDescription": "Learn about KIKI, an Asternel AI assistant concept. It is not a public or commercial service; confirmed capabilities and project updates will be published here."
     }
   ],
-  "verb": "View"
+  "verb": "View",
+  "seoTitle": "Asternel Apps — GC and KIKI Projects",
+  "seoDescription": "Explore apps in the Asternel ecosystem. GC is a social and messaging project in development; KIKI is an AI assistant concept. Check their status."
 }
