@@ -10,6 +10,7 @@ import site from '../config/site.json';
 // Release schema (src/data/releases.json):
 // { project: slug, version, date: 'YYYY-MM-DD', channel?, notes: [string], downloads: [{ label, url, platform? }] }
 // A project's version and downloads come only from its newest release, so nothing can be listed without a real release.
+const newestFirst = (a, b) => b.date.localeCompare(a.date);
 export const releasesFor = (slug) => releases.filter((r) => r.project === slug).sort(newestFirst);
 const enrich = (p) => {
   const latest = releasesFor(p.slug)[0];
