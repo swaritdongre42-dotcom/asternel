@@ -260,8 +260,17 @@
   "about": {
     "title": "About Asternel",
     "description": "What Asternel is, its vision, areas of development and long-term direction.",
-    "intro": "Asternel is an independent technology ecosystem being developed with the long-term ambition of becoming a broad technology company.",
+    "intro": "Asternel is an independent technology company building a connected portfolio of software, interactive entertainment, developer tools and operating-system technology. Its projects are published with clear, current development and release status.",
     "sections": [
+      {
+        "heading": "What Asternel builds",
+        "body": [
+          "Applications: social and messaging software, alongside early-stage assistant concepts.",
+          "Games: interactive projects designed around exploration, atmosphere and investigation.",
+          "Developer tools: desktop software for programming and project workflows. Asternel Code is currently available for Windows; other tool concepts remain in development.",
+          "Operating-system technology: Asternel OS is a separate long-term operating-system project currently in development."
+        ]
+      },
       {
         "heading": "Vision",
         "body": [
@@ -340,8 +349,8 @@
         ]
       }
     ],
-    "seoTitle": "About Asternel — Independent Technology Company",
-    "seoDescription": "Learn about Asternel's technology direction and current projects: GC, KIKI, Night Log, Asternel Code, Let-It and Asternel OS."
+    "seoTitle": "Asternel — Independent Technology Company and Projects",
+    "seoDescription": "Discover Asternel, an independent technology company developing apps, games, Windows desktop developer tools and operating-system technology. Explore Asternel Code, GC, KIKI, Night Log, Let-It and Asternel OS, with each project's current status."
   },
   "security": {
     "title": "Security Center",
