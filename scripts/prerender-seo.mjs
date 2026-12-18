@@ -198,6 +198,16 @@ for (const document of legal.documents) {
   }
 }
 
+const aboutHtml = readFileSync(join(dist, "about", "index.html"), "utf8");
+const aboutPage = pages.about;
+if (
+  !aboutPage ||
+  !aboutHtml.includes("<title>" + escapeAttribute(aboutPage.seoTitle || aboutPage.title) + "</title>") ||
+  !aboutHtml.includes('name="description" content="' + escapeAttribute(aboutPage.seoDescription || aboutPage.description) + '"')
+) {
+  throw new Error("About page metadata was not generated correctly.");
+}
+
 const expectedProductRoute = join(dist, "tools", "asternel-code", "index.html");
 const productHtml = readFileSync(expectedProductRoute, "utf8");
 if (
