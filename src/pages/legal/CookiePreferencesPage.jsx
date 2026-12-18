@@ -5,7 +5,7 @@ import usePageMeta from '../../hooks/usePageMeta.js';
 import PageHeader from '../../components/PageHeader.jsx';
 
 export default function CookiePreferencesPage() {
-  usePageMeta({ title: 'Cookie preferences', description: 'Choose which optional browser storage Asternel may use.', path: '/legal/cookie-preferences' });
+  usePageMeta({ title: 'Cookie preferences', description: 'Choose which optional browser storage Asternel may use.', path: '/legal/cookie-preferences', noIndex: true });
   const [c, setC] = useState(getConsent());
   const [msg, setMsg] = useState('');
   const toggle = (e) => { setC(setConsent({ functional: e.target.checked })); setMsg('Preference saved on this device.'); };
