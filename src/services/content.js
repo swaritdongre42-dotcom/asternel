@@ -1,14 +1,11 @@
 import apps from '../data/apps.json';
 import games from '../data/games.json';
 import tools from '../data/tools.json';
-import updates from '../data/updates.json';
 import legal from '../data/legal.json';
 import pages from '../data/pages.json';
 import faq from '../data/faq.json';
 import releases from '../data/releases.json';
 import site from '../config/site.json';
-
-const newestFirst = (a, b) => b.date.localeCompare(a.date);
 
 // Release schema (src/data/releases.json):
 // { project: slug, version, date: 'YYYY-MM-DD', channel?, notes: [string], downloads: [{ label, url, platform? }] }
@@ -30,9 +27,6 @@ export const getPage = (key) => pages[key];
 export const getFaq = () => faq;
 export const getLegal = () => legal;
 export const getLegalDoc = (slug) => legal.documents.find((d) => d.slug === slug) || null;
-export const getUpdates = () => [...updates].sort(newestFirst);
-export const latestUpdates = (n) => getUpdates().slice(0, n);
-export const updatesFor = (slug) => getUpdates().filter((u) => u.projects?.includes(slug));
 
 export function registry() {
   const rows = Object.entries(directories).flatMap(([c, d]) =>

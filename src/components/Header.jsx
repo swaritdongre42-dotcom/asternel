@@ -6,7 +6,6 @@ const NAV = [
   { label: 'Downloads', to: '/downloads' },
   { label: 'About', to: '/about' },
   { label: 'Community', to: '/community' },
-  { label: 'Updates', to: '/updates' },
   { label: 'Support', to: '/support' }
 ];
 

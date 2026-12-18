@@ -8,7 +8,6 @@ const DirectoryPage = lazy(() => import('../pages/directory/DirectoryPage.jsx'))
 const ProjectPage = lazy(() => import('../pages/project/ProjectPage.jsx'));
 const InfoPage = lazy(() => import('../pages/info/InfoPage.jsx'));
 const SupportPage = lazy(() => import('../pages/support/SupportPage.jsx'));
-const UpdatesPage = lazy(() => import('../pages/updates/UpdatesPage.jsx'));
 const LegalIndexPage = lazy(() => import('../pages/legal/LegalIndexPage.jsx'));
 const LegalDocumentPage = lazy(() => import('../pages/legal/LegalDocumentPage.jsx'));
 const CookiePreferencesPage = lazy(() => import('../pages/legal/CookiePreferencesPage.jsx'));
@@ -33,7 +32,6 @@ export default function App() {
           <Route key={k} path={k} element={<InfoPage pageKey={k} />} />
         ))}
         <Route path="support" element={<SupportPage />} />
-        <Route path="updates" element={<UpdatesPage />} />
         <Route path="legal">
           <Route index element={<LegalIndexPage />} />
           <Route path="cookie-preferences" element={<CookiePreferencesPage />} />

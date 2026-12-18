@@ -26,7 +26,6 @@ This document is an internal editorial guide. It is not a hidden block of page k
 | Let-It | Let-It by Asternel | project file editing concept; site file development tool concept | Branded concept research | Low until details are confirmed |
 | OS | Asternel OS | independent operating system project; Asternel OS development | Project research | Medium |
 | Developers | Asternel developer resources | Asternel documentation; APIs and SDKs planned | Developer discovery | Low until resources exist |
-| Updates | Asternel updates | Asternel Code release notes; Asternel development updates | Navigational / news | Medium |
 | Support | Asternel support | Asternel app support; Asternel Code support | Navigational | Medium |
 
 ## Terms not to target yet
@@ -45,7 +44,7 @@ Keep the website link as `https://asternel.vercel.app/`. Link individual product
 
 Suggested editorial rhythm:
 1. Product post: a real screenshot, a plain-language feature description, current version/status, and the canonical product URL.
-2. Development post: what changed, what remains unfinished, and a link to the corresponding project page or update.
+2. Development post: what changed, what remains unfinished, and a link to the corresponding project page.
 3. Company post: explain one part of the ecosystem and link to the relevant directory or About page.
 
 Use genuine screenshots and descriptive image alt text. Avoid repeated keyword blocks, mass-produced posts, irrelevant links and claims that a project is released when it is not.

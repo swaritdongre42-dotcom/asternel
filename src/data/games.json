@@ -69,7 +69,6 @@
         }
       ],
       "related": [
-        "updates-games",
         "directory-games",
         "support-games"
       ],
@@ -79,5 +78,5 @@
   ],
   "verb": "Explore",
   "seoTitle": "Asternel Games — Independent Game Projects",
-  "seoDescription": "Explore game projects from Asternel, including Night Log, an open-world horror investigation game in development. Follow its status and updates."
+  "seoDescription": "Explore game projects from Asternel, including Night Log, an open-world horror investigation game in development. Review its status and project details."
 }
