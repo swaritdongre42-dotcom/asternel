@@ -34,7 +34,12 @@ export default function SupportPage() {
   usePageMeta({ title: 'Support', description: 'Help Center, FAQ and a contact form for Asternel support.', path: '/support' });
   const [params] = useSearchParams();
   const type = params.get('type');
-  const [v, setV] = useState({ ...EMPTY, category: site.supportCategories.includes(type) ? type : '' });
+  const product = params.get('product') === 'GC' ? 'GC' : '';
+  const [v, setV] = useState({
+    ...EMPTY,
+    category: site.supportCategories.includes(type) ? type : '',
+    subject: product ? 'GC 1.0.0 bug report' : ''
+  });
   const [err, setErr] = useState({});
   const [state, setState] = useState('idle');
   const form = useRef(null);
@@ -66,9 +71,17 @@ export default function SupportPage() {
           <RelatedLinks as="h3" heading="Find help by area" headingId="sup-rel" items={getRelated(['directory-apps', 'directory-games', 'directory-tools', 'os-page', 'security', 'account-page'])} />
         </section>
 
+        <section className="block gc-support-note" aria-labelledby="gc-support-h">
+          <p className="eyebrow">GC · VERSION 1.0.0</p>
+          <h2 id="gc-support-h">Testing GC? Tell us what needs fixing.</h2>
+          <p>GC is preparing for its first public launch and is an early-stage app. If you find a bug, choose <strong>Bug report</strong> in the support form and include clear reproduction steps. Reports help us track and resolve issues.</p>
+          <p className="muted-copy">Please avoid sharing passwords, authentication codes, private conversations or sensitive personal information.</p>
+        </section>
+
         <section className="block" aria-labelledby="contact-h">
           <h2 id="contact-h">Contact support</h2>
           <p>Do not include passwords or payment details. Security vulnerabilities go through the Security Center, not this form.</p>
+          {product === 'GC' && <p className="callout">GC 1.0.0 bug report. Include your device model, Android version, what you were doing, and the steps that reproduce the issue. Please do not include passwords, private messages or other sensitive information.</p>}
           <form ref={form} className="form" onSubmit={onSubmit} noValidate>
             <Field id="category" label="Request type" error={err.category}>
               <select id="category" name="category" value={v.category} onChange={on('category')} {...a11y('category')}>
@@ -83,7 +96,7 @@ export default function SupportPage() {
               <input id="subject" name="subject" type="text" maxLength={120} value={v.subject} onChange={on('subject')} {...a11y('subject')} />
             </Field>
             <Field id="message" label="Message" error={err.message}>
-              <textarea id="message" name="message" maxLength={4000} value={v.message} onChange={on('message')} {...a11y('message')} />
+              <textarea id="message" name="message" maxLength={4000} value={v.message} onChange={on('message')} placeholder={product === 'GC' ? 'Device model, Android version, steps to reproduce, expected result and what happened…' : 'Describe your question or issue…'} {...a11y('message')} />
             </Field>
             <div className="field" aria-hidden="true" style={{ position: 'absolute', left: '-10000px' }}>
               <label htmlFor="support-website">Leave this field empty</label>
