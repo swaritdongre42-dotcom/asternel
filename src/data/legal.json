@@ -55,7 +55,9 @@
             "Not yet specified. This draft is not in effect and does not establish a governing-law clause."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Terms of Service — Website Use and Project Status",
+      "seoDescription": "Read the draft Asternel website terms, including permitted use, project availability, intellectual property and service changes. This document is not yet in effect."
     },
     {
       "slug": "privacy",
@@ -110,7 +112,9 @@
             "[REGISTERED_ENTITY_DETAILS - TO BE ADDED AFTER REGISTRATION]"
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Privacy Policy — Website Data and Contact Forms",
+      "seoDescription": "Read Asternel's draft privacy information about website storage, support and careers form submissions, email processing, retention and privacy requests."
     },
     {
       "slug": "cookies",
@@ -137,7 +141,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Cookie Policy — Browser Storage and Preferences",
+      "seoDescription": "Understand the browser storage used by the Asternel website, including consent choices and optional theme preferences, and how to change them."
     },
     {
       "slug": "acceptable-use",
@@ -156,7 +162,9 @@
             "Asternel may restrict access to its services for violations."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Acceptable Use Policy — Service Rules",
+      "seoDescription": "Review Asternel's draft acceptable-use rules covering unlawful activity, service disruption, unauthorized access, malware and harmful conduct."
     },
     {
       "slug": "community-guidelines",
@@ -175,7 +183,9 @@
             "Moderation processes will be published when community platforms launch."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Community Guidelines — Community Standards",
+      "seoDescription": "Read the proposed standards for future Asternel community spaces. Community spaces are not yet open and moderation procedures are still being planned."
     },
     {
       "slug": "copyright",
@@ -194,7 +204,9 @@
             "Send notices to asternelcorporation@gmail.com identifying the work, where the material is, your contact details and a statement made in good faith. A formal notice procedure will follow legal review."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Copyright Policy — Intellectual Property Reports",
+      "seoDescription": "Learn about Asternel's copyright principles and how to contact the team about a suspected infringement. The formal notice process remains subject to review."
     },
     {
       "slug": "trademark",
@@ -213,7 +225,9 @@
             "Do not use these names in a way that suggests endorsement or affiliation without permission."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Trademark Policy — Asternel Names and Brand Use",
+      "seoDescription": "Review the draft guidance for using Asternel and its project names. No trademark registration is claimed by this policy."
     },
     {
       "slug": "refunds",
@@ -226,7 +240,9 @@
             "Asternel does not currently sell products or subscriptions, so no refund terms apply. A refund policy will be published before any paid product or service launches."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Refund Policy — Current Sales Status",
+      "seoDescription": "Check Asternel's current refund information. Asternel does not currently sell products or subscriptions; terms will be published before paid services launch."
     },
     {
       "slug": "eula",
@@ -239,7 +255,9 @@
             "No Asternel software has been released for installation. A license agreement will be published with the first release of each product."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Software License — End User License Agreement Status",
+      "seoDescription": "Review the current status of Asternel software licensing. Product-specific license terms will be published with applicable software releases."
     },
     {
       "slug": "security-disclosure",
@@ -265,7 +283,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Security Disclosure — Report a Vulnerability",
+      "seoDescription": "Find Asternel's responsible vulnerability reporting contact and current disclosure expectations. No bug bounty program is currently offered."
     },
     {
       "slug": "open-source",
@@ -284,7 +304,9 @@
             "Notices for open-source software in released Asternel products will be listed per release."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Open-Source Notices — Website Dependencies",
+      "seoDescription": "Read the current open-source notices for the Asternel website and learn where notices for released products will be published."
     },
     {
       "slug": "third-party",
@@ -297,7 +319,9 @@
             "This website loads no third-party services at runtime. Third-party components and services will be listed here as they are added."
           ]
         }
-      ]
+      ],
+      "seoTitle": "Asternel Third-Party Notices — External Services and Components",
+      "seoDescription": "Review Asternel's current third-party service and component disclosures. The list will be updated when additional services are introduced."
     }
   ]
 }
