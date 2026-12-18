@@ -16,7 +16,7 @@ const projectPaths = Object.entries(directories).flatMap(([category, directory])
 );
 const paths = [
   '/', '/downloads', '/os', '/community', '/developers', '/support', '/careers',
-  '/about', '/account', '/security', '/updates', '/legal', '/legal/cookie-preferences',
+  '/about', '/account', '/security', '/updates', '/legal',
   ...legal.documents.map((document) => `/legal/${document.slug}`),
   ...Object.keys(directories).map((category) => `/${category}`),
   ...projectPaths
