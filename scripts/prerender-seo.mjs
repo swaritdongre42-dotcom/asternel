@@ -187,6 +187,17 @@ for (const [path, metadata] of routes) {
   writeFileSync(target, html, "utf8");
 }
 
+for (const document of legal.documents) {
+  const routeHtml = readFileSync(join(dist, "legal", document.slug, "index.html"), "utf8");
+  const expectedDescription = document.seoDescription || document.summary;
+  if (
+    !routeHtml.includes("<title>" + escapeAttribute(document.seoTitle || document.title) + "</title>") ||
+    !routeHtml.includes('name="description" content="' + escapeAttribute(expectedDescription) + '"')
+  ) {
+    throw new Error("Legal page metadata was not generated correctly: " + document.slug);
+  }
+}
+
 const expectedProductRoute = join(dist, "tools", "asternel-code", "index.html");
 const productHtml = readFileSync(expectedProductRoute, "utf8");
 if (
