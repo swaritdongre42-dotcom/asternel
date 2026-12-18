@@ -95,6 +95,7 @@ addRoute("/support", "Support", "Get help with Asternel apps, games, tools and o
 addRoute("/updates", "Updates", "Read official Asternel product announcements, release notes and development updates.");
 addRoute("/legal", "Asternel Legal Center — Terms, Privacy and Policies", "Browse Asternel website terms, privacy information, cookie policy, security disclosure and other policy documents. These documents are draft frameworks and are not yet in effect.");
 addRoute("/legal/cookie-preferences", "Asternel Cookie Preferences", "Review and change optional browser storage preferences for the Asternel website.");
+routes.get("/legal/cookie-preferences").noIndex = true;
 
 for (const document of legal.documents) {
   addRoute(
@@ -142,6 +143,7 @@ for (const [path, metadata] of routes) {
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeAttribute(title) + "</title>");
   html = upsertMeta(html, "name", "description", metadata.description);
+  if (metadata.noIndex) html = upsertMeta(html, "name", "robots", "noindex, follow");
   html = upsertMeta(html, "property", "og:title", title);
   html = upsertMeta(html, "property", "og:description", metadata.description);
   html = upsertMeta(html, "property", "og:type", "website");
@@ -206,6 +208,11 @@ if (
   !aboutHtml.includes('name="description" content="' + escapeAttribute(aboutPage.seoDescription || aboutPage.description) + '"')
 ) {
   throw new Error("About page metadata was not generated correctly.");
+}
+
+const cookiePreferencesHtml = readFileSync(join(dist, "legal", "cookie-preferences", "index.html"), "utf8");
+if (!cookiePreferencesHtml.includes('name="robots" content="noindex, follow"')) {
+  throw new Error("Cookie preferences page must be marked noindex.");
 }
 
 const expectedProductRoute = join(dist, "tools", "asternel-code", "index.html");
