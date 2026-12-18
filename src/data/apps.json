@@ -8,52 +8,53 @@
       "name": "GC",
       "tagline": "A social space that belongs to the user.",
       "type": "Social and messaging platform",
-      "status": "in-development",
-      "summary": "GC is a long-term social and messaging product with its own identity. It began with a small private seed community and is intended to grow beyond it.",
-      "platforms": null,
+      "status": "preparing",
+      "summary": "GC is an early-stage social and messaging app being prepared for its first public launch. Version 1.0.0 is in preparation; the app and its features may continue to change before release.",
+      "platforms": [
+        "Android"
+      ],
       "release": null,
       "sections": [
         {
-          "heading": "Product direction",
+          "heading": "Launch status",
           "body": [
-            "These describe the intended direction. Which parts are built, and when they ship, will be published here as development progresses."
-          ],
-          "items": [
-            {
-              "name": "Social communication and messaging"
-            },
-            {
-              "name": "User profiles and customizable visual identity"
-            },
-            {
-              "name": "Posts and media, including music-related post capabilities"
-            },
-            {
-              "name": "Daily activities and tasks"
-            },
-            {
-              "name": "Seasons, leaderboards and rank systems"
-            },
-            {
-              "name": "Community"
-            }
+            "GC version 1.0.0 is preparing for launch. The public download is not available yet; this page will be updated when the release is ready."
           ]
         },
         {
-          "heading": "Availability",
+          "heading": "Early-stage software notice",
           "body": [
-            "GC has not been publicly released. Platforms, pricing and sign-up information will be published here when they exist."
+            "The first public version will be an early-stage release and may contain bugs, incomplete features, performance issues or unexpected behaviour. Please report any issue you encounter through the GC bug-report option on the Support page."
+          ]
+        },
+        {
+          "heading": "What to include in a bug report",
+          "items": [
+            {
+              "name": "Your device model and Android version"
+            },
+            {
+              "name": "GC version shown in the app"
+            },
+            {
+              "name": "What you were doing when the issue appeared"
+            },
+            {
+              "name": "Steps to reproduce the issue and what you expected to happen"
+            }
           ]
         }
       ],
       "related": [
         "updates-apps",
         "directory-apps",
-        "community",
-        "support-apps"
+        "feedback-bugs",
+        "community"
       ],
-      "seoTitle": "GC by Asternel — Social and Messaging Project",
-      "seoDescription": "Explore GC, a social and messaging platform being developed by Asternel. Learn about its product direction and current status. No public release yet."
+      "seoTitle": "GC by Asternel — Version 1.0.0 Preparing for Launch",
+      "seoDescription": "GC is an early-stage social and messaging app by Asternel. Version 1.0.0 is preparing for launch. Public downloads are not available yet; bug reports can be sent through Support.",
+      "preparingVersion": "1.0.0",
+      "earlyStage": true
     },
     {
       "slug": "kiki",
