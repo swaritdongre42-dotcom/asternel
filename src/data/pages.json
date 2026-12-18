@@ -75,15 +75,11 @@
         ]
       },
       {
-        "heading": "Follow progress",
+        "heading": "Further information",
         "body": [
-          "OS development updates are published on the Updates page."
+          "Architecture and technical direction will be documented here as decisions are finalized."
         ],
         "links": [
-          {
-            "label": "Updates",
-            "to": "/updates"
-          },
           {
             "label": "Developers",
             "to": "/developers"
@@ -92,7 +88,6 @@
       }
     ],
     "related": [
-      "updates-os",
       "developers",
       "security",
       "support-os"
@@ -109,11 +104,6 @@
         "heading": "Channels",
         "items": [
           {
-            "name": "Announcements",
-            "status": "available",
-            "note": "Published on the Updates page."
-          },
-          {
             "name": "Discussions",
             "status": "planned",
             "note": "No discussion platform is open."
@@ -123,12 +113,7 @@
             "status": "planned"
           }
         ],
-        "links": [
-          {
-            "label": "Updates",
-            "to": "/updates"
-          }
-        ]
+        "links": []
       },
       {
         "heading": "Guidelines",
@@ -144,10 +129,9 @@
       }
     ],
     "related": [
-      "updates-all",
       "support-general"
     ],
-    "seoTitle": "Asternel Community — Official Updates and Channels",
+    "seoTitle": "Asternel Community — Official Channels",
     "seoDescription": "Find official Asternel announcements and social channels. Community discussions and contribution information are still being planned."
   },
   "developers": {
@@ -185,11 +169,6 @@
           {
             "name": "Release information",
             "status": "planned"
-          },
-          {
-            "name": "Technical announcements",
-            "status": "available",
-            "note": "Published on the Updates page."
           }
         ]
       },
@@ -203,18 +182,13 @@
           {
             "label": "Asternel OS",
             "to": "/os"
-          },
-          {
-            "label": "Updates",
-            "to": "/updates"
           }
         ]
       }
     ],
     "related": [
       "directory-tools",
-      "os-page",
-      "updates-all"
+      "os-page"
     ],
     "seoTitle": "Asternel Developers — Planned Documentation and Tools",
     "seoDescription": "Explore the planned Asternel developer ecosystem, including documentation, APIs, SDKs and CLI tools. These services are not operational yet."
@@ -407,18 +381,6 @@
           {
             "label": "Security disclosure policy",
             "to": "/legal/security-disclosure"
-          }
-        ]
-      },
-      {
-        "heading": "Security advisories",
-        "body": [
-          "No security advisories have been published."
-        ],
-        "links": [
-          {
-            "label": "Updates",
-            "to": "/updates"
           }
         ]
       },
