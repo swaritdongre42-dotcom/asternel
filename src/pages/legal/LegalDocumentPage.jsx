@@ -11,7 +11,7 @@ export default function LegalDocumentPage() {
   const { slug } = useParams();
   const doc = getLegalDoc(slug);
   const { meta } = getLegal();
-  usePageMeta(doc ? { title: doc.title, description: doc.summary, path: `/legal/${slug}` } : { title: 'Page not found' });
+  usePageMeta(doc ? { title: doc.seoTitle || `${doc.title} — Asternel Legal Center`, description: doc.seoDescription || doc.summary, path: `/legal/${slug}` } : { title: 'Page not found' });
   if (!doc) return <NotFoundPage />;
   return (
     <>
