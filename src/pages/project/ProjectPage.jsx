@@ -1,11 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import site from '../../config/site.json';
-import { getDirectory, getProject, getRelated, releasesFor, updatesFor } from '../../services/content.js';
+import { getDirectory, getProject, getRelated, releasesFor } from '../../services/content.js';
 import { formatDate } from '../../utils/format.js';
 import usePageMeta from '../../hooks/usePageMeta.js';
 import PageHeader from '../../components/PageHeader.jsx';
 import Sections from '../../components/Sections.jsx';
-import UpdateItem from '../../components/UpdateItem.jsx';
 import { ProjectGallery, ProjectPreview } from '../../components/ProjectMedia.jsx';
 import useProjectMedia from '../../hooks/useProjectMedia.js';
 import RelatedLinks from '../../components/RelatedLinks.jsx';
@@ -24,10 +23,8 @@ export default function ProjectPage({ category }) {
   if (!p) return <NotFoundPage />;
 
   const noun = dir.singular;
-  const updatesTo = site.relatedCatalog[`updates-${category}`].to;
   const supportTo = p.slug === 'gc' ? '/support?type=Bug%20report&product=GC' : site.relatedCatalog[`support-${category}`].to;
   const rels = releasesFor(slug);
-  const ups = updatesFor(slug);
   const usable = p.status === 'available' && p.downloads.length > 0;
   const now = usable
     ? `${p.name} is available. Downloads are listed below.`
@@ -35,7 +32,7 @@ export default function ProjectPage({ category }) {
       ? 'GC version 1.0.0 is preparing for launch. The public download will appear here when the release is ready.'
       : p.status === 'available'
         ? `${p.name} is marked available, but no download is published yet.`
-        : `${p.name} is ${STAGE_TEXT[p.status]}. It cannot be downloaded or used yet. You can read about it here and follow its updates.`;
+        : `${p.name} is ${STAGE_TEXT[p.status]}. It cannot be downloaded or used yet. You can read about it here.`;
   const facts = [
     [category === 'games' ? 'Genre' : 'Type', p.genre || p.type],
     ['Stage', site.statuses[p.status].label],
@@ -65,7 +62,6 @@ export default function ProjectPage({ category }) {
           </div>
           <div className="gc-launch-hero__foot">
             <span className="mono">PUBLIC DOWNLOAD — NOT YET AVAILABLE</span>
-            <Link className="text-link" to="/updates?category=app">Follow app updates <Icon name="arrow-right" /></Link>
           </div>
         </section>
       )}
@@ -81,7 +77,7 @@ export default function ProjectPage({ category }) {
             <h2 id="now-h">Current status</h2>
             <p>{now}</p>
             <p className="actions">
-              {usable ? <a className="btn" href="#downloads">Download {p.name}</a> : p.slug === 'gc' ? <Link className="btn" to={updatesTo}>Follow launch updates</Link> : <Link className="btn" to={updatesTo}>Read {noun} updates</Link>}
+              {usable ? <a className="btn" href="#downloads">Download {p.name}</a> : null}
               <Link className="btn btn-ghost" to={supportTo}>Open {noun} support</Link>
             </p>
           </section>
@@ -111,10 +107,6 @@ export default function ProjectPage({ category }) {
                 <ul>{r.notes.map((n) => <li key={n}>{n}</li>)}</ul>
               </article>
             )) : <p>No releases have been published.</p>}
-          </section>
-          <section className="block" aria-labelledby="up-h">
-            <h2 id="up-h">Updates</h2>
-            {ups.length ? ups.map((u) => <UpdateItem key={u.id} u={u} />) : <p>No updates for {p.name} yet. <Link to={updatesTo}>See {noun} updates</Link>.</p>}
           </section>
         </div>
         <aside className="detail-aside"><RelatedLinks items={getRelated(p.related)} /></aside>
