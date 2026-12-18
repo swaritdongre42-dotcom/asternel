@@ -92,7 +92,6 @@ for (const [key, page] of Object.entries(pages)) {
 
 addRoute("/downloads", "Downloads", "Find official Asternel downloads. Available products are listed with their published versions and installer links.");
 addRoute("/support", "Support", "Get help with Asternel apps, games, tools and operating-system projects. Browse support information or send a request.");
-addRoute("/updates", "Updates", "Read official Asternel product announcements, release notes and development updates.");
 addRoute("/legal", "Asternel Legal Center — Terms, Privacy and Policies", "Browse Asternel website terms, privacy information, cookie policy, security disclosure and other policy documents. These documents are draft frameworks and are not yet in effect.");
 addRoute("/legal/cookie-preferences", "Asternel Cookie Preferences", "Review and change optional browser storage preferences for the Asternel website.");
 routes.get("/legal/cookie-preferences").noIndex = true;
