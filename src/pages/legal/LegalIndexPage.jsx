@@ -4,7 +4,7 @@ import usePageMeta from '../../hooks/usePageMeta.js';
 import PageHeader from '../../components/PageHeader.jsx';
 
 export default function LegalIndexPage() {
-  usePageMeta({ title: 'Legal center', description: 'Asternel legal documents, privacy and cookie controls.', path: '/legal' });
+  usePageMeta({ title: 'Asternel Legal Center — Terms, Privacy and Policies', description: 'Browse Asternel website terms, privacy information, cookie policy, security disclosure and other policy documents. These documents are draft frameworks and are not yet in effect.', path: '/legal' });
   const { meta, documents } = getLegal();
   return (
     <>
