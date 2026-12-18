@@ -2,7 +2,7 @@
   "name": "Asternel",
   "legalName": "Asternel Corporation",
   "tagline": "Apps, games, tools and an operating system",
-  "description": "Asternel is an independent technology company developing apps, games, desktop developer tools and an operating system. Explore current projects, releases and updates.",
+  "description": "Asternel is an independent technology company developing apps, games, desktop developer tools and an operating system. Explore current projects and releases.",
   "domain": "asternel.vercel.app",
   "contacts": {
     "support": "asternelcorporation@gmail.com",
@@ -75,10 +75,6 @@
         {
           "label": "Asternel OS",
           "to": "/os"
-        },
-        {
-          "label": "Updates",
-          "to": "/updates"
         }
       ]
     },
@@ -195,7 +191,7 @@
     {
       "label": "Community",
       "to": "/community",
-      "blurb": "Announcements are on the Updates page. Discussion spaces are planned.",
+      "blurb": "Official social channels and planned discussion spaces.",
       "icon": "community",
       "cta": "Open community"
     },
@@ -236,15 +232,6 @@
       "meaning": "Intended, but not yet started or announced."
     }
   },
-  "updateCategories": {
-    "announcement": "Announcement",
-    "app": "Apps",
-    "game": "Games",
-    "tool": "Tools",
-    "os": "OS",
-    "website": "Website",
-    "security": "Security"
-  },
   "supportCategories": [
     "Account help",
     "App support",
@@ -255,12 +242,6 @@
     "Something else"
   ],
   "relatedCatalog": {
-    "updates-apps": {
-      "label": "App updates",
-      "to": "/updates?category=app",
-      "icon": "updates",
-      "note": "Development news for Asternel apps."
-    },
     "support-apps": {
       "label": "App support",
       "to": "/support?type=App%20support",
@@ -272,12 +253,6 @@
       "to": "/apps",
       "icon": "list",
       "note": "Every Asternel app and its stage."
-    },
-    "updates-games": {
-      "label": "Game updates",
-      "to": "/updates?category=game",
-      "icon": "updates",
-      "note": "Development news for Asternel games."
     },
     "support-games": {
       "label": "Game support",
@@ -291,12 +266,6 @@
       "icon": "list",
       "note": "Every Asternel game and its stage."
     },
-    "updates-tools": {
-      "label": "Tool updates",
-      "to": "/updates?category=tool",
-      "icon": "updates",
-      "note": "Development news for Asternel tools."
-    },
     "support-tools": {
       "label": "Tool support",
       "to": "/support?type=Tool%20support",
@@ -308,12 +277,6 @@
       "to": "/tools",
       "icon": "list",
       "note": "Every Asternel tool and its stage."
-    },
-    "updates-os": {
-      "label": "OS updates",
-      "to": "/updates?category=os",
-      "icon": "updates",
-      "note": "Development news for Asternel OS."
     },
     "support-os": {
       "label": "OS support",
@@ -350,12 +313,6 @@
       "to": "/account",
       "icon": "account",
       "note": "What the Asternel Account will cover."
-    },
-    "updates-all": {
-      "label": "All updates",
-      "to": "/updates",
-      "icon": "updates",
-      "note": "Announcements and development updates."
     },
     "support-general": {
       "label": "Support",
