@@ -7,6 +7,7 @@ import { submitSupportRequest } from '../../services/support.js';
 import usePageMeta from '../../hooks/usePageMeta.js';
 import PageHeader from '../../components/PageHeader.jsx';
 import Contact from '../../components/Contact.jsx';
+import '../../styles/gc-launch.css';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY = { category: '', email: '', subject: '', message: '', website: '' };
@@ -76,6 +77,12 @@ export default function SupportPage() {
           <h2 id="gc-support-h">Testing GC? Tell us what needs fixing.</h2>
           <p>GC is preparing for its first public launch and is an early-stage app. If you find a bug, choose <strong>Bug report</strong> in the support form and include clear reproduction steps. Reports help us track and resolve issues.</p>
           <p className="muted-copy">Please avoid sharing passwords, authentication codes, private conversations or sensitive personal information.</p>
+        </section>
+
+        <section className="block gc-support-note" aria-labelledby="gc-known-h">
+          <p className="eyebrow">GC · VERSION 1.0.0</p>
+          <h2 id="gc-known-h">Known issues</h2>
+          <p>No confirmed public issues have been published yet. Verified issues will be listed here with the affected version and current status. If you find a problem, please send a bug report using the form below.</p>
         </section>
 
         <section className="block" aria-labelledby="contact-h">
